@@ -113,6 +113,80 @@ function makeItem({ name, year, link, extraLinks = [] }, ctx) {
   return { title, year: year || "", posterImage: poster, link: link || known.link || "" };
 }
 
+// Guarda o nome original do Letterboxd, usado só para buscar o pôster (não vai para o JSON).
+function withName(item, name) {
+  Object.defineProperty(item, "lbName", { value: name, enumerable: false });
+  return item;
+}
+
+// ── Pôsteres pelo TMDB ─────────────────────────────────────────────────────
+// Com TMDB_TOKEN (token de leitura da API v4) ou TMDB_API_KEY (chave v3) definido,
+// procura no TMDB o pôster de cada filme que ainda não tem um. Sem a chave, ou se a
+// API falhar, o filme continua sem pôster e o build segue normalmente.
+const TMDB_TOKEN = process.env.TMDB_TOKEN || "";
+const TMDB_API_KEY = process.env.TMDB_API_KEY || "";
+const posterCache = new Map();
+
+async function tmdbGet(endpoint, params) {
+  const url = new URL(`https://api.themoviedb.org/3/${endpoint}`);
+  for (const [k, v] of Object.entries(params)) if (v) url.searchParams.set(k, v);
+  if (!TMDB_TOKEN && TMDB_API_KEY) url.searchParams.set("api_key", TMDB_API_KEY);
+  const headers = { Accept: "application/json" };
+  if (TMDB_TOKEN) headers.Authorization = `Bearer ${TMDB_TOKEN}`;
+  const res = await fetch(url, { headers, signal: AbortSignal.timeout(10000) });
+  if (!res.ok) throw new Error(`TMDB HTTP ${res.status}`);
+  return res.json();
+}
+
+const releaseYear = (r) => Number((r.release_date || r.first_air_date || "").slice(0, 4)) || 0;
+
+// Escolhe o resultado certo. Com ano: primeiro o ano exato (filme, depois série), depois
+// 1 ano de diferença (datas de festival e de estreia variam). Sem ano (ainda não lançado):
+// só aceita lançamentos deste ano em diante, para não pegar um filme antigo de mesmo nome.
+function pick(results, year, tolerance) {
+  const withPoster = (results || []).filter((r) => r.poster_path);
+  const y = Number(year);
+  if (y) return withPoster.find((r) => Math.abs(releaseYear(r) - y) <= tolerance);
+  const thisYear = new Date().getFullYear();
+  return withPoster.find((r) => !releaseYear(r) || releaseYear(r) >= thisYear);
+}
+
+async function findPoster(name, year) {
+  const k = key(name, year);
+  if (posterCache.has(k)) return posterCache.get(k);
+  const movies = (await tmdbGet("search/movie", { query: name, include_adult: "false" })).results;
+  const shows = (await tmdbGet("search/tv", { query: name, include_adult: "false" })).results;
+  const hit =
+    pick(movies, year, 0) || pick(shows, year, 0) || pick(movies, year, 1) || pick(shows, year, 1);
+  const poster = hit ? `https://image.tmdb.org/t/p/w342${hit.poster_path}` : "";
+  posterCache.set(k, poster);
+  return poster;
+}
+
+async function fillPosters(items, label) {
+  if (!TMDB_TOKEN && !TMDB_API_KEY) return;
+  const missing = items.filter((i) => !i.posterImage && i.lbName);
+  let found = 0;
+  let failed = 0;
+  const queue = [...missing];
+  async function worker() {
+    while (queue.length) {
+      const item = queue.shift();
+      try {
+        const poster = await findPoster(item.lbName, item.year);
+        if (poster) { item.posterImage = poster; found++; }
+      } catch {
+        failed++;
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: 4 }, worker));
+  if (missing.length) {
+    console.log(`[listas] ${label}: ${found} pôster(es) encontrados no TMDB` +
+      (failed ? `, ${failed} busca(s) com erro` : "") + ".");
+  }
+}
+
 function fromList(entries, ctx, { notas }) {
   return entries.map((x, i) => {
     const item = { rank: i + 1, ...makeItem({ name: x.Name, year: x.Year, link: x.URL }, ctx) };
@@ -120,7 +194,7 @@ function fromList(entries, ctx, { notas }) {
       const rating = ctx.ratings.get(x.URL);
       if (rating) item.rating = rating;
     }
-    return item;
+    return withName(item, x.Name);
   });
 }
 
@@ -138,12 +212,12 @@ function fromDiary(year, listEntries, ctx) {
       };
       if (d.Rating) item.rating = Number(d.Rating);
       if (d.Rewatch === "Yes") item.rewatch = true;
-      return item;
+      return withName(item, d.Name);
     });
 }
 
 // ── Principal ──────────────────────────────────────────────────────────────
-function main() {
+async function main() {
   const configFile = path.join(LB, "config.json");
   if (!fs.existsSync(configFile)) {
     console.log("[listas] letterboxd/config.json não encontrado; nada a fazer.");
@@ -197,7 +271,11 @@ function main() {
         console.log(`[listas] ${cfg.slug}: lista nova criada.`);
       }
 
-      ctx.own = new Map((list.items || []).filter((i) => i.link).map((i) => [i.link, i]));
+      // Mesmo filme mais de uma vez (revisão): fica com a entrada que já tem pôster.
+      ctx.own = new Map();
+      for (const i of list.items || []) {
+        if (i.link && !ctx.own.get(i.link)?.posterImage) ctx.own.set(i.link, i);
+      }
       const items = cfg.diario
         ? fromDiary(cfg.diario, entries, ctx)
         : fromList(entries, ctx, { notas: Boolean(cfg.notas) });
@@ -207,6 +285,7 @@ function main() {
         continue;
       }
 
+      await fillPosters(items, cfg.slug);
       list.items = items;
       if (cfg.diario) list.groupByMonth = true;
       changed = true;
@@ -222,4 +301,7 @@ function main() {
   }
 }
 
-main();
+main().catch((err) => {
+  // Nunca derruba o build: no pior caso as listas ficam como estavam.
+  console.warn(`[listas] erro inesperado (${err.message}); listas mantidas.`);
+});
