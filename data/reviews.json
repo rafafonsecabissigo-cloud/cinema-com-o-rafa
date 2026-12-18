@@ -1,7 +1,7 @@
 ﻿[
     {
         "slug":  "ace-in-the-hole",
-        "title":  "Ace in the Hole",
+        "title":  "A Montanha dos Sete Abutres",
         "year":  1951,
         "director":  "Billy Wilder",
         "watchedDate":  "2025-01-15",
@@ -14,7 +14,7 @@
     },
     {
         "slug":  "a-short-film-about-love",
-        "title":  "A Short Film About Love",
+        "title":  "Não Amarás",
         "year":  1988,
         "director":  "Krzysztof Kieślowski",
         "watchedDate":  "2025-06-26",
@@ -27,7 +27,7 @@
     },
     {
         "slug":  "bicycle-thieves",
-        "title":  "Bicycle Thieves",
+        "title":  "Ladrões de Bicicleta",
         "year":  1948,
         "director":  "Vittorio De Sica",
         "watchedDate":  "2023-04-28",
@@ -79,7 +79,7 @@
     },
     {
         "slug":  "seven-chances",
-        "title":  "Seven Chances",
+        "title":  "Sete Oportunidades",
         "year":  1925,
         "director":  "Buster Keaton",
         "watchedDate":  "2025-08-13",
@@ -92,7 +92,7 @@
     },
     {
         "slug":  "shithouse",
-        "title":  "Shithouse",
+        "title":  "O Calouro",
         "year":  2020,
         "director":  "Cooper Raiff",
         "watchedDate":  "2023-11-29",
@@ -105,7 +105,7 @@
     },
     {
         "slug":  "the-cameraman",
-        "title":  "The Cameraman",
+        "title":  "O Homem das Novidades",
         "year":  1928,
         "director":  "Buster Keaton \u0026 Edward Sedgwick",
         "watchedDate":  "2026-03-08",
@@ -118,7 +118,7 @@
     },
     {
         "slug":  "the-darjeeling-limited",
-        "title":  "The Darjeeling Limited",
+        "title":  "Viagem a Darjeeling",
         "year":  2007,
         "director":  "Wes Anderson",
         "watchedDate":  "2024-09-13",
@@ -131,7 +131,7 @@
     },
     {
         "slug":  "whiplash",
-        "title":  "Whiplash",
+        "title":  "Whiplash: Em Busca da Perfeição",
         "year":  2014,
         "director":  "Damien Chazelle",
         "watchedDate":  "2024-07-20",
