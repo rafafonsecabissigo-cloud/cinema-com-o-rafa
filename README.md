@@ -1,33 +1,87 @@
-# Cinema com o Rafa (Next.js)
+# Cinema com o Rafa
 
-Migração do site estático para **Next.js 14+ (App Router)** com arquitetura orientada a dados.
+Site de críticas e listas de cinema, feito em Next.js e publicado na Vercel
+(https://cinema-com-o-rafa.vercel.app). Cada alteração na branch `main` gera um
+novo deploy automaticamente.
 
-## Rodando localmente
+## Atualizar as listas com o Letterboxd
+
+As listas do site saem dos arquivos que o Letterboxd exporta. Não precisa
+editar nenhum JSON à mão.
+
+1. No Letterboxd, exporte os dados: **Settings → Data → Export your data**
+   (vem um `.zip`). Dá também para exportar uma lista só, na página dela.
+2. Pegue do `.zip` os arquivos que mudaram e envie para a pasta
+   [`letterboxd/`](letterboxd) do GitHub (**Add file → Upload files**),
+   substituindo os antigos e mantendo os mesmos nomes:
+
+   | Arquivo no repositório | O que alimenta no site |
+   | --- | --- |
+   | `letterboxd/diary.csv` | Filmes Assistidos em 2026 (datas, notas, revisões) |
+   | `letterboxd/ratings.csv` | Notas do "2026 Rankeado" |
+   | `letterboxd/lists/the-films-ive-watched-in-2026.csv` | Links dos filmes assistidos |
+   | `letterboxd/lists/films-that-changed-the-way-i-see-life.csv` | Filmes que Mudaram a Percepção da Vida |
+   | `letterboxd/lists/watch-in-27.csv` | Filmes que quero ver em 2027 |
+   | `letterboxd/lists/2026-ranked-best-to-worst.csv` | 2026 Rankeado |
+
+3. Pronto: no deploy, a Vercel roda `scripts/atualizar-listas.mjs`, que
+   monta `data/lists.json` a partir desses arquivos.
+
+> **Atenção:** o repositório é público. O `diary.csv` original do Letterboxd
+> tem a coluna **Tags** (com nomes de amigos e anotações pessoais). O site não
+> usa essa coluna. Se não quiser que ela fique visível no GitHub, apague-a
+> antes de enviar o arquivo. A versão que está aqui já foi enviada sem ela.
+
+### Título em português e pôster de filmes novos
+
+Filmes novos aparecem com o título do Letterboxd e sem pôster (fica uma
+letra no lugar). Para corrigir, edite `letterboxd/titulos.json`:
+
+```json
+{
+  "Rope": "Festim Diabólico",
+  "Good Time": { "titulo": "Bom Comportamento", "poster": "https://image.tmdb.org/t/p/w342/....jpg" }
+}
+```
+
+Use o nome exatamente como aparece no Letterboxd. Os filmes que já estavam no
+site mantêm o título e o pôster que já tinham.
+
+### Nova lista
+
+Exporte a lista, envie o CSV para `letterboxd/lists/` e acrescente uma
+entrada em `letterboxd/config.json`:
+
+```json
+{ "slug": "nome-da-lista-no-site", "arquivo": "lists/arquivo.csv", "categoria": "Temporada 2027" }
+```
+
+A lista é criada com o nome e a descrição do Letterboxd. Depois dá para
+ajustar título, citação, descrição e capa em `data/lists.json`.
+`"notas": true` mostra a sua nota em cada filme, e `"diario": 2027` monta a
+lista a partir do diário daquele ano, agrupada por mês.
+
+## Críticas
+
+Ficam em `data/reviews.json`. Cada crítica tem `slug`, `title`, `year`,
+`director`, `watchedDate` (AAAA-MM-DD, define a ordem das "Últimas
+Críticas"), `rating`, `posterImage`, `heroImage`, `summary`, `textPT` e
+`textEN`. Sem `textEN`, a crítica aparece só em português, sem o seletor de
+idioma.
+
+## Formulário de contato
+
+Sem configuração nenhuma, o botão "Enviar mensagem" abre o app de e-mail do
+visitante com a mensagem pronta para cinemacomorafa@gmail.com. Para receber
+as mensagens direto, sem o visitante sair do site, crie um formulário grátis
+em https://formspree.io e, na Vercel, adicione a variável de ambiente
+`NEXT_PUBLIC_FORMSPREE_ENDPOINT` com o endereço do formulário.
+
+## Rodar no computador
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Formulário de contato (Formspree)
-
-Defina no `.env.local`:
-
-```bash
-NEXT_PUBLIC_FORMSPREE_ENDPOINT=https://formspree.io/f/SEU_FORM_ID
-```
-
-Sem essa variável, o projeto usa o placeholder `https://formspree.io/f/your-form-id`.
-
-## Estrutura principal
-
-- `app/`: rotas e páginas App Router
-- `components/`: `Navbar`, `Footer`, `ReviewCard`, `MovieTable`
-- `data/reviews.json`: críticas e textos bilíngues
-- `data/lists.json`: listas e itens da tabela
-- `public/images`: posters locais da home
-
-## Como adicionar conteúdo
-
-- Nova crítica: adicionar objeto em `data/reviews.json` com `slug`, `title`, `year`, `director`, `rating`, `posterImage`, `summary`, `textPT`, `textEN` (e `heroImage`).
-- Nova lista: adicionar objeto em `data/lists.json` com `slug`, `title`, `cardTitle`, `category`, `heroImage` e `items`.
+`npm run listas` atualiza as listas sem precisar rodar o site.

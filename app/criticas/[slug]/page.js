@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Footer from "../../../components/Footer";
 import Navbar from "../../../components/Navbar";
-import { getReviewBySlug, getReviews, normalizeImagePath } from "../../../lib/data";
+import ReviewText from "../../../components/ReviewText";
+import { formatDate, getReviewBySlug, getReviews, normalizeImagePath } from "../../../lib/data";
 
 export function generateStaticParams() {
   return getReviews().map((review) => ({ slug: review.slug }));
@@ -46,6 +47,7 @@ export default function ReviewPage({ params }) {
             {review.year} • Dirigido por {review.director}
           </div>
           <h1>{review.title}</h1>
+          <div className="critica-data">Assistido em {formatDate(review.watchedDate)}</div>
           <div className="critica-rating">
             <span className="estrelas">{review.rating}</span>
           </div>
@@ -57,14 +59,7 @@ export default function ReviewPage({ params }) {
           ← Voltar para Críticas
         </Link>
 
-        <section className="critica-section" dangerouslySetInnerHTML={{ __html: "<h2>English Review</h2>" + review.textEN }} />
-
-        <div className="lingua-divider"></div>
-
-        <section
-          className="critica-section"
-          dangerouslySetInnerHTML={{ __html: "<h2>Review em Português</h2>" + review.textPT }}
-        />
+        <ReviewText textPT={review.textPT} textEN={review.textEN} />
       </main>
 
       <Footer />

@@ -53,7 +53,7 @@ export default function ListaPage({ params }) {
         <Link href="/listas" className="btn-voltar">
           ← Voltar para Listas
         </Link>
-        <MovieTable items={list.items} />
+        <MovieTable items={list.items} groupByMonth={Boolean(list.groupByMonth)} />
       </main>
 
       <Footer />

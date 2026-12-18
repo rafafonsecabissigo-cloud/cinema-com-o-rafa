@@ -225,6 +225,129 @@
     ]
   },
   {
+    "slug": "2026-ranked",
+    "title": "2026 Rankeado: do Melhor ao Pior",
+    "cardTitle": "2026 Rankeado",
+    "category": "Temporada 2026",
+    "quote": "\"There was a girl like me / There was a boy like you…\"",
+    "description": "Os lançamentos de 2026 que assisti, do meu favorito ao que menos gostei.",
+    "heroImage": "https://images.unsplash.com/photo-1517604401119-59e61dadacc4?q=80&w=2070&auto=format&fit=crop",
+    "items": [
+      {
+        "rank": 1,
+        "title": "Josephine",
+        "year": "2026",
+        "posterImage": "",
+        "link": "https://boxd.it/NzPA",
+        "rating": 5
+      },
+      {
+        "rank": 2,
+        "title": "Oasis: Don't Look Back in Anger",
+        "year": "2026",
+        "posterImage": "",
+        "link": "https://boxd.it/TyWM",
+        "rating": 5
+      },
+      {
+        "rank": 3,
+        "title": "Obsessão",
+        "year": "2025",
+        "posterImage": "https://image.tmdb.org/t/p/original/c0TIto5OpWDdJD3B4d226m2do47.jpg",
+        "link": "https://boxd.it/PNqo",
+        "rating": 5
+      },
+      {
+        "rank": 4,
+        "title": "O Drama",
+        "year": "2026",
+        "posterImage": "https://image.tmdb.org/t/p/original/rnIOUhzwJDfgQakx8EjoNyItKgs.jpg",
+        "link": "https://boxd.it/OA2w",
+        "rating": 5
+      },
+      {
+        "rank": 5,
+        "title": "A Odisseia",
+        "year": "2026",
+        "posterImage": "https://image.tmdb.org/t/p/w342/lkShxOPlelgr3R7zYAcG00w6Z94.jpg",
+        "link": "https://boxd.it/QFQU",
+        "rating": 4.5
+      },
+      {
+        "rank": 6,
+        "title": "Devoradores de Estrelas",
+        "year": "2026",
+        "posterImage": "https://image.tmdb.org/t/p/original/bOzG3SG6gBxHGGHYiq7xXeNb1bG.jpg",
+        "link": "https://boxd.it/pEeQ",
+        "rating": 4.5
+      },
+      {
+        "rank": 7,
+        "title": "The Invite",
+        "year": "2026",
+        "posterImage": "",
+        "link": "https://boxd.it/zRNY",
+        "rating": 4.5
+      },
+      {
+        "rank": 8,
+        "title": "Spider-Man: Brand New Day",
+        "year": "2026",
+        "posterImage": "",
+        "link": "https://boxd.it/ACJE",
+        "rating": 4
+      },
+      {
+        "rank": 9,
+        "title": "Wild Horse Nine",
+        "year": "2026",
+        "posterImage": "",
+        "link": "https://boxd.it/xG0M",
+        "rating": 4
+      },
+      {
+        "rank": 10,
+        "title": "Primetime",
+        "year": "2026",
+        "posterImage": "",
+        "link": "https://boxd.it/QX5s",
+        "rating": 4
+      },
+      {
+        "rank": 11,
+        "title": "The Sheep Detectives",
+        "year": "2026",
+        "posterImage": "",
+        "link": "https://boxd.it/NDSe",
+        "rating": 4
+      },
+      {
+        "rank": 12,
+        "title": "Muito Prazer",
+        "year": "2026",
+        "posterImage": "",
+        "link": "https://boxd.it/LzDA",
+        "rating": 4
+      },
+      {
+        "rank": 13,
+        "title": "Cara de Um, Focinho de Outro",
+        "year": "2026",
+        "posterImage": "https://image.tmdb.org/t/p/w342/xjtWQ2CL1mpmMNwuU5HeS4Iuwuu.jpg",
+        "link": "https://boxd.it/OFpg",
+        "rating": 3.5
+      },
+      {
+        "rank": 14,
+        "title": "O Diabo Veste Prada 2",
+        "year": "2026",
+        "posterImage": "https://image.tmdb.org/t/p/original/sCZssnny0zxoDUOqXhYr7OlPzP6.jpg",
+        "link": "https://boxd.it/Oags",
+        "rating": 3.5
+      }
+    ]
+  },
+  {
     "slug": "films-that-changed-the-perception-of-life",
     "title": "Filmes que Mudaram a Percepção da Vida",
     "cardTitle": "Mudaram Minha Vida",
@@ -270,45 +393,94 @@
       },
       {
         "rank": 6,
+        "title": "O Fantástico Sr. Raposo",
+        "year": "2009",
+        "posterImage": "",
+        "link": "https://boxd.it/1WyQ"
+      },
+      {
+        "rank": 7,
         "title": "Shithouse",
         "year": "2020",
         "posterImage": "/images/shithouse.jpg",
         "link": "https://boxd.it/nCFc"
       },
       {
-        "rank": 7,
-        "title": "Sing Street",
+        "rank": 8,
+        "title": "Sing Street: Música e Sonho",
         "year": "2016",
-        "posterImage": "https://image.tmdb.org/t/p/w342/bup7yO6gFNbKqie8Bd2GXkNmULn.jpg",
+        "posterImage": "https://image.tmdb.org/t/p/original/70sXOAVRCEoBpaMoNJE28nR3OLV.jpg",
         "link": "https://boxd.it/cOo6"
       },
       {
-        "rank": 8,
+        "rank": 9,
         "title": "Pequena Miss Sunshine",
         "year": "2006",
         "posterImage": "https://image.tmdb.org/t/p/w342/pUPR2pgiVfWMkHcE0SqaE4skDl9.jpg",
         "link": "https://boxd.it/29EW"
       },
       {
-        "rank": 9,
+        "rank": 10,
+        "title": "Os Rejeitados",
+        "year": "2023",
+        "posterImage": "",
+        "link": "https://boxd.it/vHza"
+      },
+      {
+        "rank": 11,
         "title": "Carros",
         "year": "2006",
         "posterImage": "https://image.tmdb.org/t/p/w342/hvHw7ASXEK8x3EawlOtwYXrovdo.jpg",
         "link": "https://boxd.it/29ho"
       },
       {
-        "rank": 10,
+        "rank": 12,
         "title": "Depois de Horas",
         "year": "1985",
         "posterImage": "https://image.tmdb.org/t/p/w342/xbnXHTgyliktMV9lLF9EASaYxG.jpg",
         "link": "https://boxd.it/1VfS"
       },
       {
-        "rank": 11,
+        "rank": 13,
         "title": "Sherlock Jr.",
         "year": "1924",
-        "posterImage": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Sherlock_jr_poster.jpg",
+        "posterImage": "https://a.ltrbxd.com/resized/film-poster/5/1/1/7/7/51177-sherlock-jr--0-125-0-187-crop.jpg?v=740a4fd1f3",
         "link": "https://boxd.it/298m"
+      },
+      {
+        "rank": 14,
+        "title": "São Vicente de Paulo - O Capelão das Galeras",
+        "year": "1947",
+        "posterImage": "https://image.tmdb.org/t/p/original/fFD3yXTROIihGbf1VeLS4Lm9xB1.jpg",
+        "link": "https://boxd.it/Uqe"
+      },
+      {
+        "rank": 15,
+        "title": "Oasis: Don't Look Back in Anger",
+        "year": "2026",
+        "posterImage": "",
+        "link": "https://boxd.it/TyWM"
+      },
+      {
+        "rank": 16,
+        "title": "Faça a Coisa Certa",
+        "year": "1989",
+        "posterImage": "",
+        "link": "https://boxd.it/29gA"
+      },
+      {
+        "rank": 17,
+        "title": "Eu, Você e a Garota que Vai Morrer",
+        "year": "2015",
+        "posterImage": "",
+        "link": "https://boxd.it/9SAE"
+      },
+      {
+        "rank": 18,
+        "title": "Josephine",
+        "year": "2026",
+        "posterImage": "",
+        "link": "https://boxd.it/NzPA"
       }
     ]
   },
@@ -457,216 +629,328 @@
     ]
   },
   {
-    "slug": "the-movies-i-need-to-watch-in-2026",
-    "title": "Filmes que quero ver em 2026",
-    "cardTitle": "Filmes que quero ver em 2026",
-    "category": "Temporada 2026",
-    "quote": "\"so, I think it's gonna be a reflexive year!\"",
-    "description": "Os grandes desafios e metas que separei para assistir ao longo deste ano reflexivo.",
+    "slug": "watch-in-27",
+    "title": "Filmes que quero ver em 2027",
+    "cardTitle": "Filmes que quero ver em 2027",
+    "category": "Temporada 2027",
+    "quote": "\"Simplesmente posso esquecer / Da guerra ou da paz / Uma eternidade / Uma tarde inteira.\"",
+    "description": "A fila para o próximo ano: estreias aguardadas e clássicos que ainda devo a mim mesmo.",
     "heroImage": "https://images.unsplash.com/photo-1542204113-e9354e710444?q=80&w=2070&auto=format&fit=crop",
     "items": [
       {
         "rank": 1,
-        "title": "A Odisseia",
-        "year": "2026",
-        "posterImage": "https://image.tmdb.org/t/p/w342/lkShxOPlelgr3R7zYAcG00w6Z94.jpg",
-        "link": "https://boxd.it/QFQU"
+        "title": "Sacrifice",
+        "year": "",
+        "posterImage": "",
+        "link": "https://boxd.it/V6SQ"
       },
       {
         "rank": 2,
-        "title": "The Social Reckoning",
-        "year": "2026",
-        "posterImage": "https://image.tmdb.org/t/p/w342/99jEXpxTwjOHre03wCJVug9ju6H.jpg",
-        "link": "https://boxd.it/MRPQ"
+        "title": "Cry to Heaven",
+        "year": "",
+        "posterImage": "",
+        "link": "https://boxd.it/Sk0M"
       },
       {
         "rank": 3,
-        "title": "Zi",
-        "year": "2026",
-        "posterImage": "https://image.tmdb.org/t/p/w342/9mv0iOsYH0OafmE0PHrjwt9hBvL.jpg",
-        "link": "https://boxd.it/Zscq"
+        "title": "What Happens at Night",
+        "year": "",
+        "posterImage": "",
+        "link": "https://boxd.it/Ggua"
       },
       {
         "rank": 4,
-        "title": "Até a Próxima",
-        "year": "2026",
-        "posterImage": "https://image.tmdb.org/t/p/w342/yBJlCAiq43eLlXqlMLKTIInsD2K.jpg",
-        "link": "https://boxd.it/R7Ly"
+        "title": "Spider-Man: Beyond the Spider-Verse",
+        "year": "2027",
+        "posterImage": "",
+        "link": "https://boxd.it/ykgU"
       },
       {
         "rank": 5,
-        "title": "Dia da Revelação",
-        "year": "2026",
-        "posterImage": "https://image.tmdb.org/t/p/w342/EvoaSiQmCpuAqxb1ZGOYPzzjFe.jpg",
-        "link": "https://boxd.it/MDJY"
+        "title": "Possession",
+        "year": "2027",
+        "posterImage": "",
+        "link": "https://boxd.it/NJZU"
       },
       {
         "rank": 6,
-        "title": "Duna: Parte Três",
+        "title": "The Debut",
         "year": "2026",
-        "posterImage": "https://image.tmdb.org/t/p/w342/hCamxg6L1K0rnqzCHSv3I1roXTb.jpg",
-        "link": "https://boxd.it/ImWe"
+        "posterImage": "",
+        "link": "https://boxd.it/Rw9k"
       },
       {
         "rank": 7,
-        "title": "Digger",
+        "title": "All of a Sudden",
         "year": "2026",
-        "posterImage": "https://image.tmdb.org/t/p/w342/7i5SCCAooEriurXkraQ1t2stDZx.jpg",
-        "link": "https://boxd.it/LwDC"
+        "posterImage": "",
+        "link": "https://boxd.it/UMOO"
       },
       {
         "rank": 8,
-        "title": "Eternidade",
-        "year": "2025",
-        "posterImage": "https://image.tmdb.org/t/p/w342/o8pg20G67BGmQvRkXwstNre062J.jpg",
-        "link": "https://boxd.it/LYtK"
+        "title": "Fjord",
+        "year": "2026",
+        "posterImage": "",
+        "link": "https://boxd.it/RVja"
       },
       {
         "rank": 9,
-        "title": "Foi Apenas um Acidente",
-        "year": "2025",
-        "posterImage": "https://image.tmdb.org/t/p/w342/eNYGj2DG3n8OrVPTfYunpPW9uas.jpg",
-        "link": "https://boxd.it/TX2k"
+        "title": "La Bola Negra",
+        "year": "2026",
+        "posterImage": "",
+        "link": "https://boxd.it/SDaQ"
       },
       {
         "rank": 10,
-        "title": "O Último Azul",
+        "title": "Jay Kelly",
         "year": "2025",
-        "posterImage": "https://image.tmdb.org/t/p/w342/4LV2kTS54D7v1da2ooQ8knhptLh.jpg",
-        "link": "https://boxd.it/IrKi"
+        "posterImage": "",
+        "link": "https://boxd.it/EsWw"
       },
       {
         "rank": 11,
-        "title": "Sem Outra Escolha",
-        "year": "2025",
-        "posterImage": "https://image.tmdb.org/t/p/w342/zKtNgqdl4X79UQS1emDIdeOAaUv.jpg",
-        "link": "https://boxd.it/nKiA"
+        "title": "Perfect Days",
+        "year": "2023",
+        "posterImage": "",
+        "link": "https://boxd.it/ATh8"
       },
       {
         "rank": 12,
-        "title": "Marty Supreme",
-        "year": "2025",
-        "posterImage": "https://image.tmdb.org/t/p/w342/oLWBW1Sg9V8KGgbR3Y8jeEWF2Gi.jpg",
-        "link": "https://boxd.it/Off0"
+        "title": "Blue Giant",
+        "year": "2023",
+        "posterImage": "",
+        "link": "https://boxd.it/xwJW"
       },
       {
         "rank": 13,
-        "title": "O Agente Secreto",
-        "year": "2025",
-        "posterImage": "https://image.tmdb.org/t/p/w342/t1DQ4XXIqTm5LvUjz8jypN43JjZ.jpg",
-        "link": "https://boxd.it/KkUE"
+        "title": "A Hidden Life",
+        "year": "2019",
+        "posterImage": "",
+        "link": "https://boxd.it/eb1Q"
       },
       {
         "rank": 14,
-        "title": "Caçula",
-        "year": "2024",
-        "posterImage": "https://image.tmdb.org/t/p/w342/uc2txUknq7W3ZyZN0hiwgvpoOOj.jpg",
-        "link": "https://boxd.it/HQOW"
+        "title": "The Great Buster: A Celebration",
+        "year": "2018",
+        "posterImage": "",
+        "link": "https://boxd.it/jEsQ"
       },
       {
         "rank": 15,
-        "title": "De Volta ao Mar",
-        "year": "2024",
-        "posterImage": "https://image.tmdb.org/t/p/w342/a1PVrIfWecgmzv5x799NVMssUAp.jpg",
-        "link": "https://boxd.it/txPo"
+        "title": "Song to Song",
+        "year": "2017",
+        "posterImage": "",
+        "link": "https://boxd.it/aR5C"
       },
       {
         "rank": 16,
-        "title": "O Homem do Norte",
-        "year": "2022",
-        "posterImage": "https://image.tmdb.org/t/p/w342/vJfLNvOMK1Ek7OvpKgBDSqH2kN1.jpg",
-        "link": "https://boxd.it/nK2s"
+        "title": "Silence",
+        "year": "2016",
+        "posterImage": "",
+        "link": "https://boxd.it/2cAo"
       },
       {
         "rank": 17,
-        "title": "A Despedida",
-        "year": "2019",
-        "posterImage": "https://image.tmdb.org/t/p/w342/8NzeFPRCrolFXzJnVmuZ5jR6fEC.jpg",
-        "link": "https://boxd.it/kIky"
+        "title": "Oslo, August 31st",
+        "year": "2011",
+        "posterImage": "",
+        "link": "https://boxd.it/2xQC"
       },
       {
         "rank": 18,
-        "title": "Me Chame pelo Seu Nome",
-        "year": "2017",
-        "posterImage": "https://image.tmdb.org/t/p/w342/qnf5Onsk236CdE5Lff93IX69gHf.jpg",
-        "link": "https://boxd.it/dYmm"
+        "title": "Synecdoche, New York",
+        "year": "2008",
+        "posterImage": "",
+        "link": "https://boxd.it/23zw"
       },
       {
         "rank": 19,
-        "title": "O Segredo de Brokeback Mountain",
-        "year": "2005",
-        "posterImage": "https://image.tmdb.org/t/p/w342/qZ7fvWbPABjdU8JciIS9f9jCRCb.jpg",
-        "link": "https://boxd.it/2b2q"
+        "title": "Dear Zachary: A Letter to a Son About His Father",
+        "year": "2008",
+        "posterImage": "",
+        "link": "https://boxd.it/1LW8"
       },
       {
         "rank": 20,
-        "title": "Vivendo no Limite",
-        "year": "1999",
-        "posterImage": "https://image.tmdb.org/t/p/w342/7bQBJTezKYDymTUjrMkyD9ScwzV.jpg",
-        "link": "https://boxd.it/1ZZK"
+        "title": "The Lives of Others",
+        "year": "2006",
+        "posterImage": "",
+        "link": "https://boxd.it/2a4A"
       },
       {
         "rank": 21,
-        "title": "Viver e Morrer em Los Angeles",
-        "year": "1985",
-        "posterImage": "https://image.tmdb.org/t/p/w342/2iW3pSihBIhXjnBQmUJ0mAiZbB5.jpg",
-        "link": "https://boxd.it/1XFo"
+        "title": "We Own the Night",
+        "year": "2007",
+        "posterImage": "",
+        "link": "https://boxd.it/27F4"
       },
       {
         "rank": 22,
-        "title": "Hair",
-        "year": "1979",
-        "posterImage": "https://image.tmdb.org/t/p/w342/qrZIlVCL9UyEBsgOGbisNzuWjX.jpg",
-        "link": "https://boxd.it/1VIA"
+        "title": "Cinema, Aspirins and Vultures",
+        "year": "2005",
+        "posterImage": "",
+        "link": "https://boxd.it/UwG"
       },
       {
         "rank": 23,
-        "title": "Barry Lyndon",
-        "year": "1975",
-        "posterImage": "https://image.tmdb.org/t/p/w342/dOJtBSyI30wWc08UmyEKLsu4Rfk.jpg",
-        "link": "https://boxd.it/25A2"
+        "title": "Match Point",
+        "year": "2005",
+        "posterImage": "",
+        "link": "https://boxd.it/2b6s"
       },
       {
         "rank": 24,
-        "title": "Laranja Mecânica",
-        "year": "1971",
-        "posterImage": "https://image.tmdb.org/t/p/w342/e8jIwfP8jr81UTFbh2qJVjBhIUL.jpg",
-        "link": "https://boxd.it/2aVE"
+        "title": "The Aviator",
+        "year": "2004",
+        "posterImage": "",
+        "link": "https://boxd.it/26BU"
       },
       {
         "rank": 25,
-        "title": "Bonequinha de Luxo",
-        "year": "1961",
-        "posterImage": "https://image.tmdb.org/t/p/w342/iBdn6jkwOKnJ02W8pdljYyCkYch.jpg",
-        "link": "https://boxd.it/2aYS"
+        "title": "As I Was Moving Ahead, Occasionally I Saw Brief Glimpses of Beauty",
+        "year": "2000",
+        "posterImage": "",
+        "link": "https://boxd.it/4gcu"
       },
       {
         "rank": 26,
-        "title": "Ben-Hur",
-        "year": "1959",
-        "posterImage": "https://image.tmdb.org/t/p/w342/7RWUmLXDARlOitxp2CeNxBOyg1U.jpg",
-        "link": "https://boxd.it/29RQ"
+        "title": "The Matrix",
+        "year": "1999",
+        "posterImage": "",
+        "link": "https://boxd.it/2a1m"
       },
       {
         "rank": 27,
-        "title": "Cinzas e Diamantes",
-        "year": "1958",
-        "posterImage": "https://image.tmdb.org/t/p/w342/SxpCaTxBrt73m04exd1sp0Phxq.jpg",
-        "link": "https://boxd.it/23q0"
+        "title": "Taste of Cherry",
+        "year": "1997",
+        "posterImage": "",
+        "link": "https://boxd.it/1m8W"
       },
       {
         "rank": 28,
-        "title": "Pacto Sinistro",
-        "year": "1951",
-        "posterImage": "https://image.tmdb.org/t/p/w342/ihC083U7ef56Ui4x0P0dobojrZ1.jpg",
-        "link": "https://boxd.it/29tk"
+        "title": "A Perfect World",
+        "year": "1993",
+        "posterImage": "",
+        "link": "https://boxd.it/1Yng"
       },
       {
         "rank": 29,
-        "title": "Núpcias de Escândalo",
-        "year": "1940",
-        "posterImage": "https://image.tmdb.org/t/p/w342/dKUubjvxO78XDts6VP1Ggcp4R9O.jpg",
-        "link": "https://boxd.it/29a8"
+        "title": "Dazed and Confused",
+        "year": "1993",
+        "posterImage": "",
+        "link": "https://boxd.it/1Ylk"
+      },
+      {
+        "rank": 30,
+        "title": "A Few Good Men",
+        "year": "1992",
+        "posterImage": "",
+        "link": "https://boxd.it/29nw"
+      },
+      {
+        "rank": 31,
+        "title": "Distant Voices, Still Lives",
+        "year": "1988",
+        "posterImage": "",
+        "link": "https://boxd.it/Yv8"
+      },
+      {
+        "rank": 32,
+        "title": "Midnight Run",
+        "year": "1988",
+        "posterImage": "",
+        "link": "https://boxd.it/1ZnQ"
+      },
+      {
+        "rank": 33,
+        "title": "Where Is the Friend's House?",
+        "year": "1987",
+        "posterImage": "",
+        "link": "https://boxd.it/ELg"
+      },
+      {
+        "rank": 34,
+        "title": "The Color of Money",
+        "year": "1986",
+        "posterImage": "",
+        "link": "https://boxd.it/1SSM"
+      },
+      {
+        "rank": 35,
+        "title": "Thief",
+        "year": "1981",
+        "posterImage": "",
+        "link": "https://boxd.it/1TEc"
+      },
+      {
+        "rank": 36,
+        "title": "Quadrophenia",
+        "year": "1979",
+        "posterImage": "",
+        "link": "https://boxd.it/1Wqs"
+      },
+      {
+        "rank": 37,
+        "title": "Chinatown",
+        "year": "1974",
+        "posterImage": "",
+        "link": "https://boxd.it/29vU"
+      },
+      {
+        "rank": 38,
+        "title": "Rosemary's Baby",
+        "year": "1968",
+        "posterImage": "",
+        "link": "https://boxd.it/29zM"
+      },
+      {
+        "rank": 39,
+        "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+        "year": "1964",
+        "posterImage": "",
+        "link": "https://boxd.it/29eY"
+      },
+      {
+        "rank": 40,
+        "title": "The Hustler",
+        "year": "1961",
+        "posterImage": "",
+        "link": "https://boxd.it/298G"
+      },
+      {
+        "rank": 41,
+        "title": "Hiroshima Mon Amour",
+        "year": "1959",
+        "posterImage": "",
+        "link": "https://boxd.it/22WY"
+      },
+      {
+        "rank": 42,
+        "title": "Monsieur Hulot's Holiday",
+        "year": "1953",
+        "posterImage": "",
+        "link": "https://boxd.it/29E8"
+      },
+      {
+        "rank": 43,
+        "title": "Ikiru",
+        "year": "1952",
+        "posterImage": "",
+        "link": "https://boxd.it/251c"
+      },
+      {
+        "rank": 44,
+        "title": "All About Eve",
+        "year": "1950",
+        "posterImage": "",
+        "link": "https://boxd.it/29LI"
+      },
+      {
+        "rank": 45,
+        "title": "Three Ages",
+        "year": "1923",
+        "posterImage": "",
+        "link": "https://boxd.it/1gNk"
       }
     ]
   },
@@ -676,7 +960,7 @@
     "cardTitle": "Filmes Assistidos em 2026",
     "category": "Temporada 2026",
     "quote": "\"take the time to make some sense…\"",
-    "description": "O acompanhamento diário das minhas descobertas e revisitas cinematográficas deste ano.",
+    "description": "O diário completo do ano: tudo o que assisti em 2026, mês a mês, com as minhas notas.",
     "heroImage": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=2070&auto=format&fit=crop",
     "items": [
       {
@@ -684,575 +968,1061 @@
         "title": "Diário de um Banana 3: Dias de Cão",
         "year": "2012",
         "posterImage": "https://image.tmdb.org/t/p/w342/yfPfaQLIE1qBHfOa16YLRf0lkme.jpg",
-        "link": "https://boxd.it/2TG0"
+        "link": "https://boxd.it/2TG0",
+        "watchedDate": "2026-01-01",
+        "rating": 4,
+        "rewatch": true
       },
       {
         "rank": 2,
         "title": "Família do Bagulho",
         "year": "2013",
         "posterImage": "https://image.tmdb.org/t/p/w342/qF2LJ0jwWrtXSuT4AFD5OS2IqaT.jpg",
-        "link": "https://boxd.it/4srQ"
+        "link": "https://boxd.it/4srQ",
+        "watchedDate": "2026-01-02",
+        "rating": 3
       },
       {
         "rank": 3,
         "title": "As Virgens Suicidas",
         "year": "1999",
         "posterImage": "https://image.tmdb.org/t/p/w342/1NCQtXPQnaHRjOZVmktA9BSM35F.jpg",
-        "link": "https://boxd.it/28JG"
+        "link": "https://boxd.it/28JG",
+        "watchedDate": "2026-01-03",
+        "rating": 4
       },
       {
         "rank": 4,
         "title": "Núpcias de Escândalo",
         "year": "1940",
         "posterImage": "https://image.tmdb.org/t/p/w342/dKUubjvxO78XDts6VP1Ggcp4R9O.jpg",
-        "link": "https://boxd.it/29a8"
+        "link": "https://boxd.it/29a8",
+        "watchedDate": "2026-01-04",
+        "rating": 3.5
       },
       {
         "rank": 5,
         "title": "A Cabra",
         "year": "1921",
         "posterImage": "https://image.tmdb.org/t/p/w342/wwyhlEIHW79y2NqNQ79Xc6LHRVZ.jpg",
-        "link": "https://boxd.it/BAE"
+        "link": "https://boxd.it/BAE",
+        "watchedDate": "2026-01-05",
+        "rating": 4
       },
       {
         "rank": 6,
         "title": "Oasis: Familiar To Millions",
         "year": "2000",
         "posterImage": "https://image.tmdb.org/t/p/w342/jPeR5vRqS6KUf9vEZvPk9KGMuxO.jpg",
-        "link": "https://boxd.it/EF8"
+        "link": "https://boxd.it/EF8",
+        "watchedDate": "2026-01-05",
+        "rating": 5
       },
       {
         "rank": 7,
         "title": "Hal & Harper",
         "year": "2025",
         "posterImage": "https://image.tmdb.org/t/p/w342/qqM46MePDr9BTU3qoNBFTBIZcqb.jpg",
-        "link": "https://boxd.it/SQRe"
+        "link": "https://boxd.it/SQRe",
+        "watchedDate": "2026-01-06",
+        "rating": 5
       },
       {
         "rank": 8,
         "title": "Um Estranho no Ninho",
         "year": "1975",
         "posterImage": "https://image.tmdb.org/t/p/w342/kjWsMh72V6d8KRLV4EOoSJLT1H7.jpg",
-        "link": "https://boxd.it/2aeA"
+        "link": "https://boxd.it/2aeA",
+        "watchedDate": "2026-01-07",
+        "rating": 5
       },
       {
         "rank": 9,
         "title": "Marty Supreme",
         "year": "2025",
         "posterImage": "https://image.tmdb.org/t/p/w342/lYWEXbQgRTR4ZQleSXAgRbxAjvq.jpg",
-        "link": "https://boxd.it/Off0"
+        "link": "https://boxd.it/Off0",
+        "watchedDate": "2026-01-08",
+        "rating": 5
       },
       {
         "rank": 10,
         "title": "Pacto Sinistro",
         "year": "1951",
         "posterImage": "https://image.tmdb.org/t/p/w342/ihC083U7ef56Ui4x0P0dobojrZ1.jpg",
-        "link": "https://boxd.it/29tk"
+        "link": "https://boxd.it/29tk",
+        "watchedDate": "2026-01-15",
+        "rating": 4.5
       },
       {
         "rank": 11,
         "title": "O Ódio",
         "year": "1995",
         "posterImage": "https://image.tmdb.org/t/p/w342/8rgPyWjYZhsphSSxbXguMnhN7H0.jpg",
-        "link": "https://boxd.it/2as8"
+        "link": "https://boxd.it/2as8",
+        "watchedDate": "2026-01-15",
+        "rating": 4.5
       },
       {
         "rank": 12,
         "title": "Hamilton",
         "year": "2020",
         "posterImage": "https://image.tmdb.org/t/p/w342/h1B7tW0t399VDjAcWJh8m87469b.jpg",
-        "link": "https://boxd.it/kmvE"
+        "link": "https://boxd.it/kmvE",
+        "watchedDate": "2026-01-16",
+        "rating": 5
       },
       {
         "rank": 13,
         "title": "O Senhor das Armas",
         "year": "2005",
         "posterImage": "https://image.tmdb.org/t/p/w342/3MGQD4yXokufNlW1AyRXdiy7ytP.jpg",
-        "link": "https://boxd.it/284y"
+        "link": "https://boxd.it/284y",
+        "watchedDate": "2026-01-16",
+        "rating": 4
       },
       {
         "rank": 14,
         "title": "Você Não Tá Convidada pro Meu Bat Mitzvá!",
         "year": "2023",
         "posterImage": "https://image.tmdb.org/t/p/w342/ukpifWBW2xEmMtJX4bCpoNpWEr2.jpg",
-        "link": "https://boxd.it/BMeI"
+        "link": "https://boxd.it/BMeI",
+        "watchedDate": "2026-01-17",
+        "rating": 3
       },
       {
         "rank": 15,
         "title": "Laranja Mecânica",
         "year": "1971",
         "posterImage": "https://image.tmdb.org/t/p/w342/4sHeTAp65WrSSuc05nRBKddhBxO.jpg",
-        "link": "https://boxd.it/2aVE"
+        "link": "https://boxd.it/2aVE",
+        "watchedDate": "2026-01-18",
+        "rating": 4
       },
       {
         "rank": 16,
         "title": "Eternidade",
         "year": "2025",
         "posterImage": "https://image.tmdb.org/t/p/w342/o8pg20G67BGmQvRkXwstNre062J.jpg",
-        "link": "https://boxd.it/LYtK"
+        "link": "https://boxd.it/LYtK",
+        "watchedDate": "2026-01-19",
+        "rating": 4
       },
       {
         "rank": 17,
         "title": "Tropa de Elite",
         "year": "2007",
         "posterImage": "https://image.tmdb.org/t/p/w342/lwIXz785N2fXi8hsBr1IXciFlkM.jpg",
-        "link": "https://boxd.it/20YI"
+        "link": "https://boxd.it/20YI",
+        "watchedDate": "2026-01-20",
+        "rating": 5,
+        "rewatch": true
       },
       {
         "rank": 18,
         "title": "Tropa de Elite - O Inimigo Agora é Outro",
         "year": "2010",
         "posterImage": "https://image.tmdb.org/t/p/w342/c7yCrf3PTSdp6RMGktZQhzFcFFM.jpg",
-        "link": "https://boxd.it/Jx4"
+        "link": "https://boxd.it/Jx4",
+        "watchedDate": "2026-01-21",
+        "rating": 3.5
       },
       {
         "rank": 19,
         "title": "120 Seconds to Get Elected",
         "year": "2006",
         "posterImage": "https://image.tmdb.org/t/p/w342/geRTiYuNVbrIsNDk3SJT1tTAg0p.jpg",
-        "link": "https://boxd.it/72j8"
+        "link": "https://boxd.it/72j8",
+        "watchedDate": "2026-01-22",
+        "rating": 3
       },
       {
         "rank": 20,
         "title": "Guerreiras do K-Pop",
         "year": "2025",
         "posterImage": "https://image.tmdb.org/t/p/w342/zT7Lhw3BhJbMkRqm9Zlx2YGMsY0.jpg",
-        "link": "https://boxd.it/ufwK"
+        "link": "https://boxd.it/ufwK",
+        "watchedDate": "2026-01-23",
+        "rating": 3.5
       },
       {
         "rank": 21,
         "title": "O Auto da Compadecida",
         "year": "2000",
         "posterImage": "https://image.tmdb.org/t/p/w342/z9Au9XtK0ARzkKGsZCzMkmKgMPf.jpg",
-        "link": "https://boxd.it/12u4"
+        "link": "https://boxd.it/12u4",
+        "watchedDate": "2026-01-24",
+        "rating": 4
       },
       {
         "rank": 22,
         "title": "O Agente Secreto",
         "year": "2025",
         "posterImage": "https://image.tmdb.org/t/p/w342/t1DQ4XXIqTm5LvUjz8jypN43JjZ.jpg",
-        "link": "https://boxd.it/KkUE"
+        "link": "https://boxd.it/KkUE",
+        "watchedDate": "2026-01-25",
+        "rating": 5
       },
       {
         "rank": 23,
         "title": "Pecadores",
         "year": "2025",
         "posterImage": "https://image.tmdb.org/t/p/w342/705nQHqe4JGdEisrQmVYmXyjs1U.jpg",
-        "link": "https://boxd.it/KQMM"
+        "link": "https://boxd.it/KQMM",
+        "watchedDate": "2026-01-30",
+        "rating": 5,
+        "rewatch": true
       },
       {
         "rank": 24,
         "title": "Vinil Verde",
         "year": "2004",
         "posterImage": "https://image.tmdb.org/t/p/w342/qNbDRkPM61SaMb7QEd0qoU5cj5d.jpg",
-        "link": "https://boxd.it/5jlw"
+        "link": "https://boxd.it/5jlw",
+        "watchedDate": "2026-02-02",
+        "rating": 3.5
       },
       {
         "rank": 25,
         "title": "A Menina do Algodão",
         "year": "2002",
         "posterImage": "https://image.tmdb.org/t/p/w342/wixIaUeYIHUPlowOgJIHVWplxrR.jpg",
-        "link": "https://boxd.it/7tXa"
+        "link": "https://boxd.it/7tXa",
+        "watchedDate": "2026-02-02",
+        "rating": 3
       },
       {
         "rank": 26,
         "title": "Film",
         "year": "1965",
         "posterImage": "https://image.tmdb.org/t/p/w342/2o6ybhhxfhY40afRNKUNHICZsTr.jpg",
-        "link": "https://boxd.it/Pag"
+        "link": "https://boxd.it/Pag",
+        "watchedDate": "2026-02-16",
+        "rating": 3.5
       },
       {
         "rank": 27,
         "title": "Black Mirror: Odiados pela Nação",
         "year": "2016",
         "posterImage": "https://i.postimg.cc/rsNSWd2J/Hated-par-butcherbilly.jpg",
-        "link": "https://boxd.it/hSBI"
+        "link": "https://boxd.it/hSBI",
+        "watchedDate": "2026-02-17",
+        "rating": 4
       },
       {
         "rank": 28,
         "title": "Noite de Sexta, Manhã de Sábado",
         "year": "2006",
         "posterImage": "https://image.tmdb.org/t/p/w342/6f5BXQvEmZnyIR7T5PNR30UIdYh.jpg",
-        "link": "https://boxd.it/6YA0"
+        "link": "https://boxd.it/6YA0",
+        "watchedDate": "2026-02-18",
+        "rating": 3
       },
       {
         "rank": 29,
         "title": "Luz Industrial Mágica",
         "year": "2010",
         "posterImage": "https://image.tmdb.org/t/p/w342/pCKOZYtWsjh1AWQmhju9L6UiB7B.jpg",
-        "link": "https://boxd.it/nidW"
+        "link": "https://boxd.it/nidW",
+        "watchedDate": "2026-02-18",
+        "rating": 2.5
       },
       {
         "rank": 30,
         "title": "O Sinal Alto",
         "year": "1921",
         "posterImage": "https://image.tmdb.org/t/p/w342/oIrAPIj3EnRGcp7IiaRrntgcMaq.jpg",
-        "link": "https://boxd.it/N0S"
+        "link": "https://boxd.it/N0S",
+        "watchedDate": "2026-02-18",
+        "rating": 4
       },
       {
         "rank": 31,
         "title": "O Barco",
         "year": "1921",
         "posterImage": "https://image.tmdb.org/t/p/w342/jWkhrQ1MbSPEGWKa6Z18NyDhQ4V.jpg",
-        "link": "https://boxd.it/D12"
+        "link": "https://boxd.it/D12",
+        "watchedDate": "2026-02-18",
+        "rating": 3.5
       },
       {
         "rank": 32,
         "title": "Castello Cavalcanti",
         "year": "2013",
         "posterImage": "https://image.tmdb.org/t/p/w342/iGZHMSIxbsvjG1M5PfUYq1doMDK.jpg",
-        "link": "https://boxd.it/6WlM"
+        "link": "https://boxd.it/6WlM",
+        "watchedDate": "2026-02-18",
+        "rating": 3
       },
       {
         "rank": 33,
         "title": "Paul Is Dead",
         "year": "2018",
         "posterImage": "https://image.tmdb.org/t/p/w342/p4judkg6XKET68hywNcdaSYDsg7.jpg",
-        "link": "https://boxd.it/k7Zu"
+        "link": "https://boxd.it/k7Zu",
+        "watchedDate": "2026-02-18",
+        "rating": 4
       },
       {
         "rank": 34,
         "title": "So Funny It Hurt: Buster Keaton & MGM",
         "year": "2004",
         "posterImage": "https://image.tmdb.org/t/p/w342/bjhz16yGiXuWASe1hf99kNjr4A1.jpg",
-        "link": "https://boxd.it/5Wnw"
+        "link": "https://boxd.it/5Wnw",
+        "watchedDate": "2026-02-18"
       },
       {
         "rank": 35,
         "title": "Viver e Morrer em Los Angeles",
         "year": "1985",
         "posterImage": "https://image.tmdb.org/t/p/w342/2iW3pSihBIhXjnBQmUJ0mAiZbB5.jpg",
-        "link": "https://boxd.it/1XFo"
+        "link": "https://boxd.it/1XFo",
+        "watchedDate": "2026-02-18",
+        "rating": 4
       },
       {
         "rank": 36,
         "title": "A Trama",
         "year": "1974",
         "posterImage": "https://image.tmdb.org/t/p/w342/5ClPRox438lwK2Eze7X5xySDaYC.jpg",
-        "link": "https://boxd.it/1ILG"
+        "link": "https://boxd.it/1ILG",
+        "watchedDate": "2026-02-18",
+        "rating": 5
       },
       {
         "rank": 37,
         "title": "Armadilha Mortal",
         "year": "1982",
         "posterImage": "https://image.tmdb.org/t/p/w342/fwrqCTcu5rAkU2dL2YqG6jjrLPn.jpg",
-        "link": "https://boxd.it/1IpU"
+        "link": "https://boxd.it/1IpU",
+        "watchedDate": "2026-02-20",
+        "rating": 4.5
       },
       {
         "rank": 38,
         "title": "Coração de Lutador: The Smashing Machine",
         "year": "2025",
         "posterImage": "https://image.tmdb.org/t/p/w342/mPuBDGrVIBGOymBxR6rO3iIvBSe.jpg",
-        "link": "https://boxd.it/syUC"
+        "link": "https://boxd.it/syUC",
+        "watchedDate": "2026-02-21",
+        "rating": 4
       },
       {
         "rank": 39,
         "title": "A Casa Maluca",
         "year": "1921",
         "posterImage": "https://image.tmdb.org/t/p/w342/yKAgNQhI55Ennhd3SmU1UxvXiQ3.jpg",
-        "link": "https://boxd.it/BAO"
+        "link": "https://boxd.it/BAO",
+        "watchedDate": "2026-02-22",
+        "rating": 4
       },
       {
         "rank": 40,
         "title": "A Casa Elétrica",
         "year": "1922",
         "posterImage": "https://image.tmdb.org/t/p/w342/kWD82Oq8FLH5VGpIpS2c3lwAwIP.jpg",
-        "link": "https://boxd.it/BzG"
+        "link": "https://boxd.it/BzG",
+        "watchedDate": "2026-02-22",
+        "rating": 3.5
       },
       {
         "rank": 41,
         "title": "Carne",
         "year": "2019",
         "posterImage": "https://image.tmdb.org/t/p/w342/4qXQHnB7iFfQ8MCAe4EqtkQx9EC.jpg",
-        "link": "https://boxd.it/mMSe"
+        "link": "https://boxd.it/mMSe",
+        "watchedDate": "2026-02-22"
       },
       {
         "rank": 42,
         "title": "O Ferreiro",
         "year": "1922",
         "posterImage": "https://image.tmdb.org/t/p/w342/lHE7msaYiGhJr0VWhngM3Tz1b5H.jpg",
-        "link": "https://boxd.it/18se"
+        "link": "https://boxd.it/18se",
+        "watchedDate": "2026-02-22",
+        "rating": 4
       },
       {
         "rank": 43,
         "title": "Rated R for Nudity",
         "year": "2011",
         "posterImage": "https://image.tmdb.org/t/p/w342/9NS92IBW7gJsmCQQXdgZkoWcO4l.jpg",
-        "link": "https://boxd.it/aAMa"
+        "link": "https://boxd.it/aAMa",
+        "watchedDate": "2026-03-03",
+        "rating": 1
       },
       {
         "rank": 44,
         "title": "All the Empty Rooms",
         "year": "2025",
         "posterImage": "https://image.tmdb.org/t/p/w342/ajOXPpgh96rxxaHqqQCoxPP6dH5.jpg",
-        "link": "https://boxd.it/WKVi"
+        "link": "https://boxd.it/WKVi",
+        "watchedDate": "2026-03-07",
+        "rating": 3.5
       },
       {
         "rank": 45,
         "title": "Armed Only with a Camera",
         "year": "2025",
         "posterImage": "https://image.tmdb.org/t/p/w342/1vG68YrQGAEnCQooXrEvJ2eparK.jpg",
-        "link": "https://boxd.it/SDcs"
+        "link": "https://boxd.it/SDcs",
+        "watchedDate": "2026-03-07",
+        "rating": 4
       },
       {
         "rank": 46,
         "title": "The Devil Is Busy",
         "year": "2024",
         "posterImage": "https://image.tmdb.org/t/p/w342/75GH49xL5kEzyYeXGiOPy2FIZGe.jpg",
-        "link": "https://boxd.it/QQTK"
+        "link": "https://boxd.it/QQTK",
+        "watchedDate": "2026-03-07",
+        "rating": 3.5
       },
       {
         "rank": 47,
         "title": "Children No More: Were and Are Gone",
         "year": "2025",
         "posterImage": "https://image.tmdb.org/t/p/w342/Ao7wQN6H3pQlxQFL9bd8oNaMyXO.jpg",
-        "link": "https://boxd.it/Y8wy"
+        "link": "https://boxd.it/Y8wy",
+        "watchedDate": "2026-03-07",
+        "rating": 3
       },
       {
         "rank": 48,
         "title": "Perfectly a Strangeness",
         "year": "2024",
         "posterImage": "https://image.tmdb.org/t/p/w342/biPnnMyECGRhtUj5zGg7T7XSCk7.jpg",
-        "link": "https://boxd.it/MLKK"
+        "link": "https://boxd.it/MLKK",
+        "watchedDate": "2026-03-07",
+        "rating": 2
       },
       {
         "rank": 49,
         "title": "Foi Apenas um Acidente",
         "year": "2025",
         "posterImage": "https://image.tmdb.org/t/p/w342/eNYGj2DG3n8OrVPTfYunpPW9uas.jpg",
-        "link": "https://boxd.it/TX2k"
+        "link": "https://boxd.it/TX2k",
+        "watchedDate": "2026-03-07",
+        "rating": 4.5
       },
       {
         "rank": 50,
         "title": "Valor Sentimental",
         "year": "2025",
         "posterImage": "https://image.tmdb.org/t/p/w342/pz9NCWxxOk3o0W3v1Zkhawrwb4i.jpg",
-        "link": "https://boxd.it/GwcG"
+        "link": "https://boxd.it/GwcG",
+        "watchedDate": "2026-03-07",
+        "rating": 4.5
       },
       {
         "rank": 51,
         "title": "Ladrões",
         "year": "2025",
         "posterImage": "https://image.tmdb.org/t/p/w342/cvda8s5J8YaHjTyEyXQpvD6f3iV.jpg",
-        "link": "https://boxd.it/LnyS"
+        "link": "https://boxd.it/LnyS",
+        "watchedDate": "2026-03-08",
+        "rating": 3
       },
       {
         "rank": 52,
         "title": "O Homem das Novidades",
         "year": "1928",
         "posterImage": "https://image.tmdb.org/t/p/w342/oz7dVRzxN95IIpa7hsG5XS3nO2L.jpg",
-        "link": "https://boxd.it/1jag"
+        "link": "https://boxd.it/1jag",
+        "watchedDate": "2026-03-08",
+        "rating": 5
       },
       {
         "rank": 53,
         "title": "Cara de Um, Focinho de Outro",
         "year": "2026",
         "posterImage": "https://image.tmdb.org/t/p/w342/xjtWQ2CL1mpmMNwuU5HeS4Iuwuu.jpg",
-        "link": "https://boxd.it/OFpg"
+        "link": "https://boxd.it/OFpg",
+        "watchedDate": "2026-03-11",
+        "rating": 3.5
       },
       {
         "rank": 54,
         "title": "Inside Llewyn Davis: Balada de um Homem Comum",
         "year": "2013",
         "posterImage": "https://image.tmdb.org/t/p/w342/nNxK3pC3DMpPpWKMvo2p3liREVT.jpg",
-        "link": "https://boxd.it/34Ro"
+        "link": "https://boxd.it/34Ro",
+        "watchedDate": "2026-03-12",
+        "rating": 3.5
       },
       {
         "rank": 55,
         "title": "O Homem dos Sonhos",
         "year": "2023",
         "posterImage": "https://image.tmdb.org/t/p/w342/2RSMu2iMDCdMKmvBWWvcmE8vjMj.jpg",
-        "link": "https://boxd.it/v2h0"
+        "link": "https://boxd.it/v2h0",
+        "watchedDate": "2026-03-14",
+        "rating": 3
       },
       {
         "rank": 56,
         "title": "Crítico",
         "year": "2008",
         "posterImage": "https://image.tmdb.org/t/p/w342/z1oavqX1H6TVjsz9nr8J9aAlL2F.jpg",
-        "link": "https://boxd.it/4m3S"
+        "link": "https://boxd.it/4m3S",
+        "watchedDate": "2026-03-22",
+        "rating": 4
       },
       {
         "rank": 57,
         "title": "A Garota Ideal",
         "year": "2007",
         "posterImage": "https://image.tmdb.org/t/p/w342/nkAt4a7KIPc7Fi1BhxNHhYYbe2b.jpg",
-        "link": "https://boxd.it/21tG"
+        "link": "https://boxd.it/21tG",
+        "watchedDate": "2026-04-01",
+        "rating": 3.5
       },
       {
         "rank": 58,
         "title": "Durval Discos",
         "year": "2002",
         "posterImage": "https://image.tmdb.org/t/p/w342/MjSwjmAVUflv9WKx9PzWEAF1q3.jpg",
-        "link": "https://boxd.it/2yEs"
+        "link": "https://boxd.it/2yEs",
+        "watchedDate": "2026-04-02",
+        "rating": 3.5
       },
       {
         "rank": 59,
         "title": "Corra que a Polícia Vem Aí 2 1/2",
         "year": "1991",
         "posterImage": "https://image.tmdb.org/t/p/w342/v9niLQWVzVPB1cP1ThNdEaLZG1Q.jpg",
-        "link": "https://boxd.it/1Zfo"
+        "link": "https://boxd.it/18Yu",
+        "watchedDate": "2026-04-10",
+        "rating": 3.5
       },
       {
         "rank": 60,
         "title": "Nossa Hospitalidade",
         "year": "1923",
         "posterImage": "https://image.tmdb.org/t/p/original/cAEdL6RzfDSbPO51izl01Njzikx.jpg",
-        "link": "https://boxd.it/1jY6"
+        "link": "https://boxd.it/29Mm",
+        "watchedDate": "2026-04-10",
+        "rating": 4
       },
       {
         "rank": 61,
         "title": "Paris, Texas",
         "year": "1984",
         "posterImage": "https://image.tmdb.org/t/p/original/m9LAmYN699kB7zfDmtx2Nk4gYn9.jpg",
-        "link": "https://boxd.it/28us"
+        "link": "https://boxd.it/29Ts",
+        "watchedDate": "2026-04-10",
+        "rating": 5
       },
       {
         "rank": 62,
         "title": "O Drama",
         "year": "2026",
         "posterImage": "https://image.tmdb.org/t/p/original/rnIOUhzwJDfgQakx8EjoNyItKgs.jpg",
-        "link": "https://letterboxd.com/film/the-drama/"
+        "link": "https://boxd.it/OA2w",
+        "watchedDate": "2026-04-10",
+        "rating": 5
       },
       {
         "rank": 63,
         "title": "Devoradores de Estrelas",
         "year": "2026",
         "posterImage": "https://image.tmdb.org/t/p/original/bOzG3SG6gBxHGGHYiq7xXeNb1bG.jpg",
-        "link": "https://letterboxd.com/film/project-hail-mary/"
+        "link": "https://boxd.it/pEeQ",
+        "watchedDate": "2026-04-11",
+        "rating": 4.5
       },
       {
         "rank": 64,
         "title": "O Grande Lebowski",
         "year": "1998",
         "posterImage": "https://image.tmdb.org/t/p/original/uJNhSEVXNtdZ7Ez5Pye1ZYeMjoe.jpg",
-        "link": "https://letterboxd.com/film/the-big-lebowski/"
+        "link": "https://boxd.it/2b6C",
+        "watchedDate": "2026-04-16",
+        "rating": 3
       },
       {
         "rank": 65,
         "title": "Sonho e Realidade",
         "year": "1922",
         "posterImage": "https://image.tmdb.org/t/p/original/yTWwNn3TBhVK4JGIJmb32JRubXt.jpg",
-        "link": "https://letterboxd.com/film/day-dreams/"
+        "link": "https://boxd.it/15c8",
+        "watchedDate": "2026-04-19",
+        "rating": 4
       },
       {
         "rank": 66,
         "title": "O Ninho de Amor",
         "year": "1923",
         "posterImage": "https://image.tmdb.org/t/p/original/cXQ1OwSDLF20PK3cyS3NM6TqSUD.jpg",
-        "link": "https://letterboxd.com/film/the-love-nest/"
+        "link": "https://boxd.it/Bzw",
+        "watchedDate": "2026-04-23",
+        "rating": 4
       },
       {
         "rank": 67,
         "title": "À Prova de Fogo",
         "year": "1922",
         "posterImage": "https://image.tmdb.org/t/p/original/uel2p8pnq6Nmlh9JXafZ6f6230P.jpg",
-        "link": "https://letterboxd.com/film/the-paleface/"
+        "link": "https://boxd.it/1v9a",
+        "watchedDate": "2026-04-24",
+        "rating": 3.5
       },
       {
         "rank": 68,
         "title": "O Aeronauta",
         "year": "1923",
         "posterImage": "https://image.tmdb.org/t/p/original/wzSISL0q2yuFm9fMGIH71WLX0M.jpg",
-        "link": "https://letterboxd.com/film/the-balloonatic/"
+        "link": "https://boxd.it/OEO",
+        "watchedDate": "2026-04-24",
+        "rating": 3.5
       },
       {
         "rank": 69,
         "title": "Trainspotting - Sem Limites",
         "year": "1996",
         "posterImage": "https://image.tmdb.org/t/p/original/te0NC8ZLmqBIl94e7Uaqbo5U6BW.jpg",
-        "link": "https://letterboxd.com/film/trainspotting/"
+        "link": "https://boxd.it/29XY",
+        "watchedDate": "2026-04-25",
+        "rating": 4
       },
       {
         "rank": 70,
         "title": "No Silêncio da Noite",
         "year": "1950",
         "posterImage": "https://image.tmdb.org/t/p/original/k75gRyuapGrj30oGFs9Zx94X2XT.jpg",
-        "link": "https://letterboxd.com/film/in-a-lonely-place/"
+        "link": "https://boxd.it/1JgO",
+        "watchedDate": "2026-04-25",
+        "rating": 4
       },
       {
         "rank": 71,
         "title": "Um Cão Andaluz",
         "year": "1929",
         "posterImage": "https://image.tmdb.org/t/p/original/3Bond31VV0nRi5o1iL3i5r2s0HG.jpg",
-        "link": "https://letterboxd.com/film/un-chien-andalou/"
+        "link": "https://boxd.it/29Y8",
+        "watchedDate": "2026-04-29"
       },
       {
         "rank": 72,
         "title": "Recife Frio",
         "year": "2009",
         "posterImage": "https://image.tmdb.org/t/p/original/iRfzexogG239gKJLuHi6fRHz58s.jpg",
-        "link": "https://letterboxd.com/film/cold-tropics/"
+        "link": "https://boxd.it/5wXS",
+        "watchedDate": "2026-04-30",
+        "rating": 3.5,
+        "rewatch": true
       },
       {
         "rank": 73,
         "title": "Zootopia",
         "year": "2016",
         "posterImage": "https://image.tmdb.org/t/p/original/ncqVGCX9P3EKQfsOXiB3XxQ0Dip.jpg",
-        "link": "https://letterboxd.com/film/zootopia/"
+        "link": "https://boxd.it/84xS",
+        "watchedDate": "2026-05-08",
+        "rating": 4,
+        "rewatch": true
       },
       {
         "rank": 74,
         "title": "O Teatro",
         "year": "1921",
         "posterImage": "https://image.tmdb.org/t/p/original/9Sj7Dit3I88asonYVCW6O5YUYtx.jpg",
-        "link": "https://letterboxd.com/film/the-play-house/"
+        "link": "https://boxd.it/BAk",
+        "watchedDate": "2026-05-09",
+        "rating": 3.5
       },
       {
         "rank": 75,
         "title": "Obsessão",
         "year": "2025",
         "posterImage": "https://image.tmdb.org/t/p/original/c0TIto5OpWDdJD3B4d226m2do47.jpg",
-        "link": "https://letterboxd.com/bissigorafael/film/obsession-2025-2/"
+        "link": "https://boxd.it/PNqo",
+        "watchedDate": "2026-05-15",
+        "rating": 4
       },
       {
         "rank": 76,
         "title": "Sing Street: Música e Sonho",
         "year": "2016",
         "posterImage": "https://image.tmdb.org/t/p/original/70sXOAVRCEoBpaMoNJE28nR3OLV.jpg",
-        "link": "https://letterboxd.com/bissigorafael/film/sing-street/2/"
+        "link": "https://boxd.it/cOo6",
+        "watchedDate": "2026-05-21",
+        "rating": 5,
+        "rewatch": true
       },
       {
         "rank": 77,
         "title": "São Vicente de Paulo - O Capelão das Galeras",
         "year": "1947",
         "posterImage": "https://image.tmdb.org/t/p/original/fFD3yXTROIihGbf1VeLS4Lm9xB1.jpg",
-        "link": "https://letterboxd.com/bissigorafael/film/monsieur-vincent/"
+        "link": "https://boxd.it/Uqe",
+        "watchedDate": "2026-05-22",
+        "rating": 5
       },
       {
         "rank": 78,
         "title": "O Diabo Veste Prada 2",
-        "year": "",
+        "year": "2026",
         "posterImage": "https://image.tmdb.org/t/p/original/sCZssnny0zxoDUOqXhYr7OlPzP6.jpg",
-        "link": "https://letterboxd.com/bissigorafael/film/the-devil-wears-prada-2/"
+        "link": "https://boxd.it/Oags",
+        "watchedDate": "2026-05-26",
+        "rating": 3.5
       },
       {
         "rank": 79,
         "title": "A Única Saída",
         "year": "2025",
         "posterImage": "https://image.tmdb.org/t/p/original/db9XRLZ23etATNG1OC1YO9PIP3b.jpg",
-        "link": "https://letterboxd.com/film/no-other-choice-2025/"
+        "link": "https://boxd.it/nKiA",
+        "watchedDate": "2026-05-30",
+        "rating": 4
       },
       {
         "rank": 80,
         "title": "Muros e Murmúrios",
         "year": "1981",
         "posterImage": "https://image.tmdb.org/t/p/original/cE4nVZrzVY4ECpg3ITOiT8Jmwu4.jpg",
-        "link": "https://letterboxd.com/film/mur-murs/"
+        "link": "https://boxd.it/6MpE",
+        "watchedDate": "2026-06-03"
       },
       {
         "rank": 81,
         "title": "Atração Mortal",
         "year": "1989",
         "posterImage": "https://image.tmdb.org/t/p/original/57dXAzxNYW8mcck0DXGHtM8Bk3L.jpg",
-        "link": "https://letterboxd.com/film/heathers/"
+        "link": "https://boxd.it/26x4",
+        "watchedDate": "2026-06-04",
+        "rating": 3.5
       },
       {
         "rank": 82,
         "title": "Casino Royale",
         "year": "2006",
         "posterImage": "https://image.tmdb.org/t/p/original/lMrxYKKhd4lqRzwUHAy5gcx9PSO.jpg",
-        "link": "https://letterboxd.com/film/casino-royale-2006/"
+        "link": "https://boxd.it/1alk",
+        "watchedDate": "2026-06-06",
+        "rating": 3
+      },
+      {
+        "rank": 83,
+        "title": "Perdidos na Noite",
+        "year": "1969",
+        "posterImage": "",
+        "link": "https://boxd.it/25Hi",
+        "watchedDate": "2026-06-13",
+        "rating": 4
+      },
+      {
+        "rank": 84,
+        "title": "O Fantasma do Paraíso",
+        "year": "1974",
+        "posterImage": "",
+        "link": "https://boxd.it/1s34",
+        "watchedDate": "2026-06-22",
+        "rating": 5
+      },
+      {
+        "rank": 85,
+        "title": "The Sheep Detectives",
+        "year": "2026",
+        "posterImage": "",
+        "link": "https://boxd.it/NDSe",
+        "watchedDate": "2026-06-24",
+        "rating": 4
+      },
+      {
+        "rank": 86,
+        "title": "Slotherhouse",
+        "year": "2023",
+        "posterImage": "",
+        "link": "https://boxd.it/Dp1q",
+        "watchedDate": "2026-06-26",
+        "rating": 1
+      },
+      {
+        "rank": 87,
+        "title": "O Diabo de Cada Dia",
+        "year": "2020",
+        "posterImage": "",
+        "link": "https://boxd.it/i2tY",
+        "watchedDate": "2026-06-28",
+        "rating": 3.5
+      },
+      {
+        "rank": 88,
+        "title": "Festim Diabólico",
+        "year": "1948",
+        "posterImage": "",
+        "link": "https://boxd.it/28yo",
+        "watchedDate": "2026-07-12",
+        "rating": 5
+      },
+      {
+        "rank": 89,
+        "title": "A Odisseia",
+        "year": "2026",
+        "posterImage": "https://image.tmdb.org/t/p/w342/lkShxOPlelgr3R7zYAcG00w6Z94.jpg",
+        "link": "https://boxd.it/QFQU",
+        "watchedDate": "2026-07-19",
+        "rating": 4.5
+      },
+      {
+        "rank": 90,
+        "title": "One Week",
+        "year": "1920",
+        "posterImage": "https://a.ltrbxd.com/resized/film-poster/3/7/4/5/5/37455-one-week-0-125-0-187-crop.jpg?v=de19636f8b",
+        "link": "https://boxd.it/1zr8",
+        "watchedDate": "2026-07-26",
+        "rewatch": true
+      },
+      {
+        "rank": 91,
+        "title": "Nathan for You: Finding Frances",
+        "year": "2017",
+        "posterImage": "",
+        "link": "https://boxd.it/hufy",
+        "watchedDate": "2026-08-05",
+        "rating": 4
+      },
+      {
+        "rank": 92,
+        "title": "Felicidade",
+        "year": "1998",
+        "posterImage": "",
+        "link": "https://boxd.it/1VEe",
+        "watchedDate": "2026-08-06",
+        "rating": 4
+      },
+      {
+        "rank": 93,
+        "title": "Spider-Man: Brand New Day",
+        "year": "2026",
+        "posterImage": "",
+        "link": "https://boxd.it/ACJE",
+        "watchedDate": "2026-08-07",
+        "rating": 4
+      },
+      {
+        "rank": 94,
+        "title": "Companion",
+        "year": "2025",
+        "posterImage": "",
+        "link": "https://boxd.it/F04o",
+        "watchedDate": "2026-08-08",
+        "rating": 3.5
+      },
+      {
+        "rank": 95,
+        "title": "O Exorcista",
+        "year": "1973",
+        "posterImage": "",
+        "link": "https://boxd.it/1Yoo",
+        "watchedDate": "2026-08-09",
+        "rating": 4
+      },
+      {
+        "rank": 96,
+        "title": "Quase Famosos",
+        "year": "2000",
+        "posterImage": "",
+        "link": "https://boxd.it/29CQ",
+        "watchedDate": "2026-08-15",
+        "rating": 4
+      },
+      {
+        "rank": 97,
+        "title": "Os Oito Odiados",
+        "year": "2015",
+        "posterImage": "",
+        "link": "https://boxd.it/8gw8",
+        "watchedDate": "2026-08-21",
+        "rating": 4
+      },
+      {
+        "rank": 98,
+        "title": "Do You Like to Read?",
+        "year": "2012",
+        "posterImage": "",
+        "link": "https://boxd.it/jMMY",
+        "watchedDate": "2026-09-10",
+        "rating": 3.5
+      },
+      {
+        "rank": 99,
+        "title": "Oasis: Don't Look Back in Anger",
+        "year": "2026",
+        "posterImage": "",
+        "link": "https://boxd.it/TyWM",
+        "watchedDate": "2026-09-12",
+        "rating": 5
+      },
+      {
+        "rank": 100,
+        "title": "The Invite",
+        "year": "2026",
+        "posterImage": "",
+        "link": "https://boxd.it/zRNY",
+        "watchedDate": "2026-09-13",
+        "rating": 4.5
+      },
+      {
+        "rank": 101,
+        "title": "Francisco, Arauto de Deus",
+        "year": "1950",
+        "posterImage": "",
+        "link": "https://boxd.it/oTS",
+        "watchedDate": "2026-09-21",
+        "rating": 4.5
+      },
+      {
+        "rank": 102,
+        "title": "Brilho Eterno de uma Mente sem Lembranças",
+        "year": "2004",
+        "posterImage": "",
+        "link": "https://boxd.it/6YK",
+        "watchedDate": "2026-09-21",
+        "rating": 4
+      },
+      {
+        "rank": 103,
+        "title": "Obsessão",
+        "year": "2025",
+        "posterImage": "https://image.tmdb.org/t/p/original/c0TIto5OpWDdJD3B4d226m2do47.jpg",
+        "link": "https://boxd.it/PNqo",
+        "watchedDate": "2026-09-27",
+        "rating": 5,
+        "rewatch": true
+      },
+      {
+        "rank": 104,
+        "title": "Carros",
+        "year": "2006",
+        "posterImage": "https://image.tmdb.org/t/p/w342/hvHw7ASXEK8x3EawlOtwYXrovdo.jpg",
+        "link": "https://boxd.it/29ho",
+        "watchedDate": "2026-10-09",
+        "rating": 5,
+        "rewatch": true
+      },
+      {
+        "rank": 105,
+        "title": "Carrie",
+        "year": "2026",
+        "posterImage": "",
+        "link": "https://boxd.it/15TAQ",
+        "watchedDate": "2026-10-10",
+        "rating": 4.5
+      },
+      {
+        "rank": 106,
+        "title": "Faça a Coisa Certa",
+        "year": "1989",
+        "posterImage": "",
+        "link": "https://boxd.it/29gA",
+        "watchedDate": "2026-10-11",
+        "rating": 5
+      },
+      {
+        "rank": 107,
+        "title": "Eu, Você e a Garota que Vai Morrer",
+        "year": "2015",
+        "posterImage": "",
+        "link": "https://boxd.it/9SAE",
+        "watchedDate": "2026-11-06",
+        "rating": 5
+      },
+      {
+        "rank": 108,
+        "title": "Wild Horse Nine",
+        "year": "2026",
+        "posterImage": "",
+        "link": "https://boxd.it/xG0M",
+        "watchedDate": "2026-11-13",
+        "rating": 4
+      },
+      {
+        "rank": 109,
+        "title": "Josephine",
+        "year": "2026",
+        "posterImage": "",
+        "link": "https://boxd.it/NzPA",
+        "watchedDate": "2026-11-19",
+        "rating": 5
+      },
+      {
+        "rank": 110,
+        "title": "Intriga Internacional",
+        "year": "1959",
+        "posterImage": "",
+        "link": "https://boxd.it/2aRM",
+        "watchedDate": "2026-11-19",
+        "rating": 4.5
+      },
+      {
+        "rank": 111,
+        "title": "Tá Chovendo Hambúrguer",
+        "year": "2009",
+        "posterImage": "",
+        "link": "https://boxd.it/1A40",
+        "watchedDate": "2026-11-20",
+        "rating": 4,
+        "rewatch": true
+      },
+      {
+        "rank": 112,
+        "title": "Mulheres do Século 20",
+        "year": "2016",
+        "posterImage": "",
+        "link": "https://boxd.it/bqU6",
+        "watchedDate": "2026-12-04",
+        "rating": 4
+      },
+      {
+        "rank": 113,
+        "title": "Muito Prazer",
+        "year": "2026",
+        "posterImage": "",
+        "link": "https://boxd.it/LzDA",
+        "watchedDate": "2026-12-05",
+        "rating": 4
+      },
+      {
+        "rank": 114,
+        "title": "Bom Comportamento",
+        "year": "2017",
+        "posterImage": "",
+        "link": "https://boxd.it/fcFu",
+        "watchedDate": "2026-12-11",
+        "rating": 3.5
+      },
+      {
+        "rank": 115,
+        "title": "Primetime",
+        "year": "2026",
+        "posterImage": "",
+        "link": "https://boxd.it/QX5s",
+        "watchedDate": "2026-12-12",
+        "rating": 4
+      },
+      {
+        "rank": 116,
+        "title": "Duna",
+        "year": "2021",
+        "posterImage": "",
+        "link": "https://boxd.it/fA7G",
+        "watchedDate": "2026-12-15",
+        "rating": 4.5,
+        "rewatch": true
+      },
+      {
+        "rank": 117,
+        "title": "Duna: Parte Dois",
+        "year": "2024",
+        "posterImage": "",
+        "link": "https://boxd.it/pUfA",
+        "watchedDate": "2026-12-17",
+        "rating": 5
       }
-    ]
+    ],
+    "groupByMonth": true
   }
 ]

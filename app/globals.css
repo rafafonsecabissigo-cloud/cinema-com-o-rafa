@@ -914,8 +914,8 @@ article h2 {
 }
 
 @media (max-width: 600px) {
-  .list-table th:nth-child(4),
-  .list-table td:nth-child(4) {
+  .list-table th:last-child,
+  .list-table td.year {
     display: none;
   }
 
@@ -2301,5 +2301,151 @@ article h2 {
 
   .home-about-values {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ── Datas das críticas ── */
+.critica-data {
+  font-size: 0.8rem;
+  color: #8a8a96;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: -0.75rem 0 1.25rem;
+}
+
+.review-data {
+  font-size: 0.75rem;
+  color: #7a7a88;
+  margin-top: 2px;
+}
+
+.home-review-date {
+  font-size: 0.64rem;
+  color: #6a6a78;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.home-review-stars {
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+}
+
+/* ── Seletor de idioma da crítica ── */
+.lang-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  width: fit-content;
+  margin: 0 auto 3.5rem;
+  padding: 4px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.lang-toggle-btn {
+  font-family: var(--font-main), sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8a8a96;
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 20px;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.lang-toggle-btn:hover {
+  color: #f0f0f4;
+}
+
+.lang-toggle-btn.is-active {
+  background: var(--accent-color);
+  color: #111;
+  font-weight: 600;
+}
+
+/* ── Tabelas das listas: data, nota e pôster ausente ── */
+.list-table .month-row td {
+  padding: 28px 12px 10px;
+  font-family: var(--font-heading), serif;
+  font-size: 1.05rem;
+  color: var(--accent-color);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.list-table .rating {
+  color: var(--accent-color);
+  white-space: nowrap;
+  letter-spacing: 1px;
+}
+
+.list-table .watched-day {
+  color: #7a7a88;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.list-table .rewatch {
+  margin-left: 6px;
+  font-size: 0.75rem;
+  color: #7a7a88;
+}
+
+.mini-poster-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 85px;
+  border-radius: 6px;
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(160deg, #1c1c24, #121218);
+  color: var(--accent-color);
+  font-family: var(--font-heading), serif;
+  font-size: 1.4rem;
+  opacity: 0.8;
+}
+
+/* ── Home no celular: pôsteres menores ── */
+@media (max-width: 600px) {
+  .home-review-card {
+    flex-direction: row;
+  }
+
+  .home-review-card {
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .home-review-img {
+    width: 96px;
+    flex-shrink: 0;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .mini-poster-placeholder {
+    width: 45px;
+    height: 65px;
+    font-size: 1.1rem;
+  }
+
+  .list-table th.watched-day,
+  .list-table td.watched-day {
+    display: none;
+  }
+
+  .list-table th.rating,
+  .list-table td.rating {
+    display: none;
+  }
+
+  .rating-mobile {
+    color: var(--accent-color);
   }
 }
