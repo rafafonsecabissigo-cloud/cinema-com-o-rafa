@@ -6,6 +6,11 @@
       "diario": 2026
     },
     {
+      "slug": "cinematic-experiences-of-2026",
+      "arquivo": "lists/the-cinematic-journey-of-2026.csv",
+      "categoria": "Temporada 2026"
+    },
+    {
       "slug": "films-that-changed-the-perception-of-life",
       "arquivo": "lists/films-that-changed-the-way-i-see-life.csv"
     },
