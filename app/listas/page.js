@@ -7,13 +7,7 @@ export const metadata = {
   title: "Listas | Cinema com o Rafa"
 };
 
-const sectionTitlesByCategory = {
-  "Temporada 2026": "Temporada 2026 🎬",
-  "Rankings de Diretores": "Rankings de Diretores 🏆",
-  "Impacto Pessoal": "Impacto Pessoal ✨"
-};
-
-const categoryOrder = ["Temporada 2026", "Rankings de Diretores", "Impacto Pessoal"];
+const categoryOrder = ["Temporada 2027", "Temporada 2026", "Rankings de Diretores", "Impacto Pessoal"];
 
 export default function ListasPage() {
   const lists = getLists();
@@ -37,7 +31,7 @@ export default function ListasPage() {
       <main>
         {sortedCategories.map((category) => (
           <section className="list-section" key={category}>
-            <h2>{sectionTitlesByCategory[category] || category}</h2>
+            <h2>{category}</h2>
             <div className="list-grid">
               {groupedLists[category].map((list) => (
                 <ListCard key={list.slug} list={list} />

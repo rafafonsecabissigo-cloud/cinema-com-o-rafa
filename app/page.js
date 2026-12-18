@@ -2,25 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { getReviews, normalizeImagePath } from "../lib/data";
+import { formatDate, getReviews, normalizeImagePath } from "../lib/data";
 
 export const metadata = {
   title: "Cinema com o Rafa | Crítica Cinematográfica",
   description:
     "Críticas, listas e cobertura de festivais por Rafael Bissigo. Um olhar editorial sobre o cinema em português e inglês.",
 };
-
-function StarRating({ rating }) {
-  const full = (rating.match(/★/g) || []).length;
-  const total = 5;
-  return (
-    <div className="home-stars" aria-label={rating}>
-      {Array.from({ length: total }).map((_, i) => (
-        <span key={i} className={i < full ? "home-star home-star--full" : "home-star home-star--empty"} />
-      ))}
-    </div>
-  );
-}
 
 export default function HomePage() {
   const reviews = getReviews() || [];
@@ -124,8 +112,9 @@ export default function HomePage() {
                     />
                   </div>
                   <div className="home-review-body">
-                    <StarRating rating={review.rating} />
+                    <span className="estrelas home-review-stars">{review.rating}</span>
                     <p className="home-review-year">{review.year} · {review.director}</p>
+                    <p className="home-review-date">Assistido em {formatDate(review.watchedDate)}</p>
                     <p className="home-review-title">{review.title}</p>
                     <p className="home-review-summary">{review.summary}</p>
                   </div>

@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
-import { getReviews, normalizeImagePath } from "../../lib/data";
+import { formatDate, getReviews, normalizeImagePath } from "../../lib/data";
 
 // Converte a string de estrelas para número para facilitar o filtro
 function starsToNumber(rating) {
@@ -79,9 +79,9 @@ export default function CriticasPage() {
             value={sort}
             onChange={(e) => setSort(e.target.value)}
           >
-            <option value="default">Ordem padrão</option>
-            <option value="year-desc">Ano (mais recente)</option>
-            <option value="year-asc">Ano (mais antigo)</option>
+            <option value="default">Mais recentes</option>
+            <option value="year-desc">Ano de lançamento (mais novo)</option>
+            <option value="year-asc">Ano de lançamento (mais antigo)</option>
             <option value="title">Título (A–Z)</option>
             <option value="rating-desc">Melhor nota</option>
           </select>
@@ -131,6 +131,7 @@ export default function CriticasPage() {
                   <p className="review-meta">
                     {review.year} · {review.director}
                   </p>
+                  <p className="review-data">Assistido em {formatDate(review.watchedDate)}</p>
                   <p className="review-resumo">{review.summary}</p>
                   <Link
                     href={`/criticas/${review.slug}`}

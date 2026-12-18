@@ -2,25 +2,47 @@
 import Image from "next/image";
 import { useState } from "react";
 
-const FORMSPREE_ENDPOINT =
-  process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || "https://formspree.io/f/your-form-id";
+const CONTACT_EMAIL = "cinemacomorafa@gmail.com";
+
+// Se um endpoint do Formspree estiver configurado (NEXT_PUBLIC_FORMSPREE_ENDPOINT na Vercel),
+// a mensagem é enviada direto. Sem ele, o formulário abre o app de e-mail do visitante
+// com a mensagem já preenchida, para nenhuma mensagem se perder.
+const FORMSPREE_ENDPOINT = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || "";
+
+function openMailClient(data) {
+  const nome = data.get("nome") || "";
+  const email = data.get("email") || "";
+  const mensagem = data.get("mensagem") || "";
+  const subject = `Contato pelo site — ${nome}`;
+  const body = `${mensagem}\n\n${nome}\n${email}`;
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 export default function Footer() {
   const [status, setStatus] = useState("idle");
 
   async function handleSubmit(e) {
     e.preventDefault();
+    const form = e.target;
+    const data = new FormData(form);
+
+    if (!FORMSPREE_ENDPOINT) {
+      openMailClient(data);
+      setStatus("mail");
+      return;
+    }
+
     setStatus("sending");
-    const data = new FormData(e.target);
-    const res = await fetch(FORMSPREE_ENDPOINT, {
-      method: "POST",
-      body: data,
-      headers: { Accept: "application/json" },
-    });
-    if (res.ok) {
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" },
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setStatus("sent");
-      e.target.reset();
-    } else {
+      form.reset();
+    } catch {
       setStatus("error");
     }
   }
@@ -83,8 +105,14 @@ export default function Footer() {
             <input type="email" name="email" placeholder="Seu e-mail" className="footer-input" required />
             <textarea name="mensagem" rows="4" placeholder="Escreva sua mensagem..." className="footer-input footer-textarea" required />
 
-            {status === "idle" && (
+            {(status === "idle" || status === "mail") && (
               <button type="submit" className="footer-btn">Enviar mensagem</button>
+            )}
+            {status === "mail" && (
+              <p className="footer-status footer-status--ok">
+                Seu app de e-mail foi aberto com a mensagem pronta. Se não abriu, escreva para{" "}
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+              </p>
             )}
             {status === "sending" && (
               <button type="button" disabled className="footer-btn footer-btn--disabled">Enviando...</button>
@@ -93,7 +121,9 @@ export default function Footer() {
               <p className="footer-status footer-status--ok">✓ Mensagem enviada! Responderei em breve.</p>
             )}
             {status === "error" && (
-              <p className="footer-status footer-status--err">Erro ao enviar. Tente pelo e-mail diretamente.</p>
+              <p className="footer-status footer-status--err">
+                Erro ao enviar. Escreva direto para <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+              </p>
             )}
           </form>
         </div>

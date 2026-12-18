@@ -1,0 +1,24 @@
+{
+  "listas": [
+    {
+      "slug": "the-movies-ive-watched-in-2026",
+      "arquivo": "lists/the-films-ive-watched-in-2026.csv",
+      "diario": 2026
+    },
+    {
+      "slug": "films-that-changed-the-perception-of-life",
+      "arquivo": "lists/films-that-changed-the-way-i-see-life.csv"
+    },
+    {
+      "slug": "watch-in-27",
+      "arquivo": "lists/watch-in-27.csv",
+      "categoria": "Temporada 2027"
+    },
+    {
+      "slug": "2026-ranked",
+      "arquivo": "lists/2026-ranked-best-to-worst.csv",
+      "categoria": "Temporada 2026",
+      "notas": true
+    }
+  ]
+}

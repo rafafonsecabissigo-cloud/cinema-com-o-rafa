@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "listas": "node scripts/atualizar-listas.mjs",
+    "prebuild": "node scripts/atualizar-listas.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
