@@ -32,10 +32,22 @@ editar nenhum JSON à mão.
 > usa essa coluna. Se não quiser que ela fique visível no GitHub, apague-a
 > antes de enviar o arquivo. A versão que está aqui já foi enviada sem ela.
 
-### Título em português e pôster de filmes novos
+### Pôsteres automáticos (TMDB)
 
-Filmes novos aparecem com o título do Letterboxd e sem pôster (fica uma
-letra no lugar). Para corrigir, edite `letterboxd/titulos.json`:
+Se a Vercel tiver a sua chave do TMDB, o script busca sozinho o pôster de
+cada filme novo, pelo nome e ano do Letterboxd. Para ativar, uma vez só:
+
+1. Em https://www.themoviedb.org/settings/api, copie a **API Key** (a curta).
+2. Na Vercel: projeto → **Settings → Environment Variables** → adicione
+   `TMDB_API_KEY` com essa chave e salve.
+
+Sem a chave, os filmes novos aparecem com a inicial no lugar do pôster, e o
+resto funciona normalmente. Os pôsteres que já estão no site continuam lá.
+
+### Título em português (e pôster manual)
+
+Filmes novos aparecem com o título do Letterboxd. Para trocar pelo título em
+português, ou para escolher outro pôster, edite `letterboxd/titulos.json`:
 
 ```json
 {
