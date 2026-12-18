@@ -213,14 +213,77 @@
         "title": "O Drama",
         "year": "2026",
         "posterImage": "https://image.tmdb.org/t/p/original/rnIOUhzwJDfgQakx8EjoNyItKgs.jpg",
-        "link": "https://boxd.it/OFpg"
+        "link": "https://boxd.it/OA2w"
       },
       {
         "rank": 7,
         "title": "Devoradores de Estrelas",
         "year": "2026",
         "posterImage": "https://image.tmdb.org/t/p/original/bOzG3SG6gBxHGGHYiq7xXeNb1bG.jpg",
-        "link": "https://letterboxd.com/film/project-hail-mary/"
+        "link": "https://boxd.it/pEeQ"
+      },
+      {
+        "rank": 8,
+        "title": "Obsessão",
+        "year": "2025",
+        "posterImage": "https://image.tmdb.org/t/p/original/c0TIto5OpWDdJD3B4d226m2do47.jpg",
+        "link": "https://boxd.it/PNqo"
+      },
+      {
+        "rank": 9,
+        "title": "O Diabo Veste Prada 2",
+        "year": "2026",
+        "posterImage": "https://image.tmdb.org/t/p/original/sCZssnny0zxoDUOqXhYr7OlPzP6.jpg",
+        "link": "https://boxd.it/Oags"
+      },
+      {
+        "rank": 10,
+        "title": "Muros e Murmúrios",
+        "year": "1981",
+        "posterImage": "https://image.tmdb.org/t/p/original/cE4nVZrzVY4ECpg3ITOiT8Jmwu4.jpg",
+        "link": "https://boxd.it/6MpE"
+      },
+      {
+        "rank": 11,
+        "title": "A Odisseia",
+        "year": "2026",
+        "posterImage": "https://image.tmdb.org/t/p/w342/lkShxOPlelgr3R7zYAcG00w6Z94.jpg",
+        "link": "https://boxd.it/QFQU"
+      },
+      {
+        "rank": 12,
+        "title": "Spider-Man: Brand New Day",
+        "year": "2026",
+        "posterImage": "https://image.tmdb.org/t/p/w342/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
+        "link": "https://boxd.it/ACJE"
+      },
+      {
+        "rank": 13,
+        "title": "Oasis: Don't Look Back in Anger",
+        "year": "2026",
+        "posterImage": "https://image.tmdb.org/t/p/w342/5XoHhKZ1IROW6f5UlRpADHnTL2l.jpg",
+        "link": "https://boxd.it/TyWM"
+      },
+      {
+        "rank": 14,
+        "title": "Carros",
+        "year": "2006",
+        "posterImage": "https://image.tmdb.org/t/p/w342/hvHw7ASXEK8x3EawlOtwYXrovdo.jpg",
+        "link": "https://boxd.it/29ho"
+      },
+      {
+        "rank": 15,
+        "title": "Wild Horse Nine",
+        "year": "2026",
+        "posterImage": "https://image.tmdb.org/t/p/w342/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg",
+        "link": "https://boxd.it/xG0M"
+      },
+      {
+        "rank": 16,
+        "title": "Josephine",
+        "year": "2026",
+        "posterImage": "https://image.tmdb.org/t/p/w342/6pUSCeInGp4Ut3rqgPNWUrmKBUi.jpg",
+        "link": "https://boxd.it/NzPA"
       }
     ]
   },
