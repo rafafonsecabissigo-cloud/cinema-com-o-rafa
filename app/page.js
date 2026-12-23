@@ -7,7 +7,7 @@ import { formatDate, getReviews, normalizeImagePath } from "../lib/data";
 export const metadata = {
   title: "Cinema com o Rafa | Crítica Cinematográfica",
   description:
-    "Críticas, listas e cobertura de festivais por Rafael Bissigo. Um olhar editorial sobre o cinema em português e inglês.",
+    "Críticas e listas de filmes por Rafael Bissigo, em português e inglês.",
 };
 
 export default function HomePage() {
