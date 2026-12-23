@@ -59,7 +59,7 @@ export default function SobrePage() {
               Quando um filme me toca, não consigo separar o que vejo na tela do que vivo fora dela. Foi assim com Whiplash, que vi pela primeira vez em 2018 e até hoje é o meu filme favorito.
             </p>
             <p className="home-about-text">
-              Moro em João Pessoa e vejo de tudo: comédia muda do Buster Keaton, neorrealismo italiano, curta do Kleber Mendonça Filho, show do Oasis. Não precisa entender de cinema para ler o que escrevo aqui.
+              Escrevo de João Pessoa (PB) sobre filmes de várias épocas e países, do cinema mudo de Buster Keaton ao neorrealismo italiano e aos filmes de Kleber Mendonça Filho. As críticas são para quem gosta de cinema, entendendo muito ou pouco do assunto.
             </p>
 
             <div style={{ marginTop: '30px', borderTop: '1px solid var(--glass-border)', paddingTop: '30px' }}>
