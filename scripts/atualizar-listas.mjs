@@ -211,7 +211,15 @@ async function findBackdrop(name, year) {
   return url;
 }
 
-async function fillHeroes(lists) {
+// Busca a imagem de um filme pelo id do TMDB: a cena, ou o pôster se ainda não houver cena.
+async function imageById(id) {
+  const d = await tmdbGet(`movie/${id}`, {});
+  if (d.backdrop_path) return { url: `https://image.tmdb.org/t/p/w1280${d.backdrop_path}`, poster: false };
+  if (d.poster_path) return { url: `https://image.tmdb.org/t/p/w780${d.poster_path}`, poster: true };
+  return { url: "", poster: false };
+}
+
+async function fillHeroes(lists, titulos) {
   if (!TMDB_TOKEN && !TMDB_API_KEY) return false;
   let changed = false;
   for (const list of lists) {
@@ -220,20 +228,32 @@ async function fillHeroes(lists) {
     const first = items[0];
     if (!first) continue;
     const isTmdb = (list.heroImage || "").includes("image.tmdb.org");
-    if (isTmdb && list.heroCaption && list.heroFilm === (first.link || first.title)) continue;
+    // Capa com o pôster (filme ainda sem cena no TMDB): confere de novo a cada build.
+    if (isTmdb && list.heroCaption && !list.heroIsPoster && list.heroFilm === (first.link || first.title)) continue;
     for (const item of items.slice(0, 5)) {
       try {
-        const url =
-          (item.lbName && (await findBackdrop(item.lbName, item.year))) ||
-          (await findBackdrop(item.title, item.year));
+        const custom = titulos[item.lbName];
+        const id = custom && typeof custom === "object" ? custom.tmdb : null;
+        let url = "";
+        let poster = false;
+        if (id) ({ url, poster } = await imageById(id));
+        else {
+          url =
+            (item.lbName && (await findBackdrop(item.lbName, item.year))) ||
+            (await findBackdrop(item.title, item.year));
+        }
         if (url) {
+          if (list.heroImage !== url) changed = true;
           list.heroImage = url;
           list.heroFilm = first.link || first.title;
           list.heroCaption = item.year ? `${item.title} (${item.year})` : item.title;
-          changed = true;
-          console.log(`[listas] ${list.slug}: capa com cena de "${item.title}".`);
+          if (poster) list.heroIsPoster = true;
+          else delete list.heroIsPoster;
+          console.log(`[listas] ${list.slug}: capa com ${poster ? "pôster" : "cena"} de "${item.title}".`);
           break;
         }
+        // Filme com id do TMDB mas sem imagem nenhuma: não troca por outro filme.
+        if (id) break;
       } catch (err) {
         console.warn(`[listas] ${list.slug}: capa não atualizada (${err.message}).`);
         break;
@@ -352,7 +372,7 @@ async function main() {
     }
   }
 
-  if (await fillHeroes(lists)) changed = true;
+  if (await fillHeroes(lists, ctx.titulos)) changed = true;
 
   if (changed) {
     fs.writeFileSync(LISTS_JSON, JSON.stringify(lists, null, 2) + "\n", "utf8");

@@ -1,5 +1,5 @@
 {
-  "_comentario": "Título em português (e, se quiser, pôster) para filmes novos. Use o nome exatamente como aparece no Letterboxd. Ex.: \"Rope\": \"Festim Diabólico\" ou \"Rope\": {\"titulo\": \"Festim Diabólico\", \"poster\": \"https://...jpg\"}",
+  "_comentario": "Título em português (e, se quiser, pôster) para filmes novos. Use o nome exatamente como aparece no Letterboxd. Ex.: \"Rope\": \"Festim Diabólico\" ou \"Rope\": {\"titulo\": \"Festim Diabólico\", \"poster\": \"https://...jpg\"} Quando o filme certo não for encontrado (nomes repetidos), indique o id do TMDB: \"Sacrifice\": {\"titulo\": \"Sacrifice\", \"tmdb\": 1484467, \"poster\": \"https://...jpg\"}.",
   "20th Century Women": "Mulheres do Século 20",
   "A Few Good Men": "Questão de Honra",
   "A Hidden Life": "Uma Vida Oculta",
@@ -40,7 +40,11 @@
   "Phantom of the Paradise": "O Fantasma do Paraíso",
   "Rope": "Festim Diabólico",
   "Rosemary's Baby": "O Bebê de Rosemary",
-  "Sacrifice": "Sacrifício",
+  "Sacrifice": {
+    "titulo": "Sacrifice",
+    "tmdb": 1484467,
+    "poster": "https://image.tmdb.org/t/p/w342/p4Ava6D1JofL71WgMvA7Xz2mQnS.jpg"
+  },
   "Sherlock Jr.": "Bancando o Águia",
   "Shithouse": "O Calouro",
   "Silence": "Silêncio",

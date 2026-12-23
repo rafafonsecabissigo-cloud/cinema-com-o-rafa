@@ -708,13 +708,13 @@
     "category": "Temporada 2027",
     "quote": "\"Simplesmente posso esquecer / Da guerra ou da paz / Uma eternidade / Uma tarde inteira.\"",
     "description": "A fila para o próximo ano: estreias aguardadas e clássicos que ainda devo a mim mesmo.",
-    "heroImage": "https://image.tmdb.org/t/p/w1280/12kgv64tdeBHGCtTsZAb7nNaJX5.jpg",
+    "heroImage": "https://image.tmdb.org/t/p/w780/p4Ava6D1JofL71WgMvA7Xz2mQnS.jpg",
     "items": [
       {
         "rank": 1,
-        "title": "Sacrifício",
+        "title": "Sacrifice",
         "year": "",
-        "posterImage": "https://image.tmdb.org/t/p/w342/aq09lGYP1rK0tzse4dJRvYK87od.jpg",
+        "posterImage": "https://image.tmdb.org/t/p/w342/p4Ava6D1JofL71WgMvA7Xz2mQnS.jpg",
         "link": "https://boxd.it/V6SQ"
       },
       {
@@ -1027,7 +1027,8 @@
       }
     ],
     "heroFilm": "https://boxd.it/V6SQ",
-    "heroCaption": "Sacrifício"
+    "heroCaption": "Sacrifice",
+    "heroIsPoster": true
   },
   {
     "slug": "the-movies-ive-watched-in-2026",
