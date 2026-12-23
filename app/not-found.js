@@ -2,18 +2,28 @@ import Link from "next/link";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 
+export const metadata = {
+  title: "Página não encontrada"
+};
+
 export default function NotFound() {
   return (
     <>
       <Navbar />
-      <main className="critica-container">
-        <h2 className="page-title">Página não encontrada</h2>
-        <p style={{ marginTop: "12px", marginBottom: "24px" }}>
-          O conteúdo que você procurou não existe ou foi movido.
+      <main id="conteudo" className="container page not-found">
+        <p className="not-found__code" aria-hidden="true">
+          404
         </p>
-        <Link href="/" className="btn-voltar">
-          ← Voltar para o Início
-        </Link>
+        <h1>Página não encontrada</h1>
+        <p>O endereço pode ter mudado ou a página saiu de cartaz.</p>
+        <div className="home-actions">
+          <Link href="/" className="btn btn--primary">
+            Voltar ao início
+          </Link>
+          <Link href="/criticas" className="btn btn--ghost">
+            Ver as críticas
+          </Link>
+        </div>
       </main>
       <Footer />
     </>

@@ -1,39 +1,46 @@
 import Footer from "../../components/Footer";
 import ListCard from "../../components/ListCard";
 import Navbar from "../../components/Navbar";
-import { getLists } from "../../lib/data";
+import { getListSummaries } from "../../lib/data";
 
 export const metadata = {
-  title: "Listas | Cinema com o Rafa"
+  title: "Listas",
+  description: "Rankings de diretores, o diário de 2026, os filmes que quero ver em 2027 e os que mudaram minha vida."
 };
 
-const categoryOrder = ["Temporada 2027", "Temporada 2026", "Rankings de Diretores", "Impacto Pessoal"];
-
 export default function ListasPage() {
-  const lists = getLists();
-  const groupedLists = lists.reduce((acc, list) => {
-    const category = list.category || "Outras Listas";
-    if (!acc[category]) acc[category] = [];
-    acc[category].push(list);
-    return acc;
-  }, {});
-  const sortedCategories = Object.keys(groupedLists).sort((a, b) => {
-    const indexA = categoryOrder.indexOf(a);
-    const indexB = categoryOrder.indexOf(b);
-    const safeA = indexA === -1 ? 999 : indexA;
-    const safeB = indexB === -1 ? 999 : indexB;
-    return safeA - safeB;
-  });
+  const lists = getListSummaries();
+
+  // Agrupa mantendo a ordem de categorias definida em lib/data.
+  const groups = [];
+  for (const list of lists) {
+    const category = list.category || "Outras";
+    let group = groups.find((g) => g.category === category);
+    if (!group) {
+      group = { category, lists: [] };
+      groups.push(group);
+    }
+    group.lists.push(list);
+  }
 
   return (
     <>
       <Navbar />
-      <main>
-        {sortedCategories.map((category) => (
-          <section className="list-section" key={category}>
-            <h2>{category}</h2>
+      <main id="conteudo" className="container page">
+        <header className="page-header">
+          <p className="kicker kicker--line">Curadoria</p>
+          <h1>Listas</h1>
+          <p>
+            Rankings de diretores, o diário do ano e os filmes que quero ver. As listas vêm do meu
+            Letterboxd e são atualizadas a cada publicação do site.
+          </p>
+        </header>
+
+        {groups.map((group) => (
+          <section key={group.category} className="list-group" aria-label={group.category}>
+            <h2 className="list-group__title">{group.category}</h2>
             <div className="list-grid">
-              {groupedLists[category].map((list) => (
+              {group.lists.map((list) => (
                 <ListCard key={list.slug} list={list} />
               ))}
             </div>

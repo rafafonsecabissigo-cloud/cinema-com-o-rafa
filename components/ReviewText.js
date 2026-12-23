@@ -3,40 +3,32 @@
 import { useState } from "react";
 
 // Texto da crítica com seletor de idioma: português primeiro, inglês opcional.
-export default function ReviewText({ textPT, textEN }) {
+// `children` é o que fica à esquerda da barra (o link de voltar).
+export default function ReviewText({ textPT, textEN, children }) {
   const hasEN = Boolean(textEN && textEN.trim());
   const [lang, setLang] = useState("pt");
-  const html = lang === "en" && hasEN ? textEN : textPT;
+  const showEN = lang === "en" && hasEN;
 
   return (
     <>
-      {hasEN ? (
-        <div className="lang-toggle" role="tablist" aria-label="Idioma da crítica">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={lang === "pt"}
-            className={`lang-toggle-btn${lang === "pt" ? " is-active" : ""}`}
-            onClick={() => setLang("pt")}
-          >
-            Português
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={lang === "en"}
-            className={`lang-toggle-btn${lang === "en" ? " is-active" : ""}`}
-            onClick={() => setLang("en")}
-          >
-            English
-          </button>
-        </div>
-      ) : null}
+      <div className="article__top">
+        {children}
+        {hasEN ? (
+          <div className="lang-toggle" role="group" aria-label="Idioma da crítica">
+            <button type="button" aria-pressed={!showEN} onClick={() => setLang("pt")}>
+              Português
+            </button>
+            <button type="button" aria-pressed={showEN} onClick={() => setLang("en")}>
+              English
+            </button>
+          </div>
+        ) : null}
+      </div>
 
-      <section
-        className="critica-section"
-        lang={lang === "en" && hasEN ? "en" : "pt-BR"}
-        dangerouslySetInnerHTML={{ __html: html }}
+      <div
+        className="prose"
+        lang={showEN ? "en" : "pt-BR"}
+        dangerouslySetInnerHTML={{ __html: showEN ? textEN : textPT }}
       />
     </>
   );

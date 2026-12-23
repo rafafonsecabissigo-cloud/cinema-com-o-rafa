@@ -1,99 +1,114 @@
 "use client";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { SOCIALS } from "../lib/site";
 
-const links = [
+const LINKS = [
   { href: "/", label: "Início" },
   { href: "/criticas", label: "Críticas" },
   { href: "/listas", label: "Listas" },
-  { href: "/sobre", label: "Sobre" },
-  { href: "/#contato", label: "Contato" },
+  { href: "/sobre", label: "Sobre" }
 ];
 
-const socials = [
-  {
-    href: "https://letterboxd.com/bissigorafael/",
-    label: "Letterboxd",
-    svg: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M9.5 3A8.5 8.5 0 0 0 1 11.5 8.5 8.5 0 0 0 9.5 20a8.5 8.5 0 0 0 5.5-2.02A8.5 8.5 0 0 0 20.5 20 8.5 8.5 0 0 0 23 11.5 8.5 8.5 0 0 0 20.5 3a8.5 8.5 0 0 0-5.5 2.02A8.5 8.5 0 0 0 9.5 3z" />
-      </svg>
-    ),
-  },
-  {
-    href: "https://www.instagram.com/rafabissigo",
-    label: "Instagram",
-    svg: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-        <circle cx="12" cy="12" r="4" />
-        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-      </svg>
-    ),
-  },
-  {
-    href: "https://x.com/cinemacomorafa",
-    label: "X",
-    svg: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-      </svg>
-    ),
-  },
-];
+const ICONS = {
+  Letterboxd: (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <circle cx="5" cy="12" r="4" opacity="0.75" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="19" cy="12" r="4" opacity="0.75" />
+    </svg>
+  ),
+  Instagram: (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  ),
+  X: (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  )
+};
 
 export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  return (
-    <header className={`navbar ${scrolled ? "scrolled" : ""}`}>
-      <Link href="/" className="navbar-logo">
-        <span className="navbar-logo-text">Cinema</span>
-        <span className="navbar-logo-em">com o Rafa</span>
-      </Link>
+  // Fecha o menu ao trocar de página e com a tecla Esc.
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
-      <nav className="navbar-nav">
-        {links.map((link) => {
-          const isActive =
-            link.href !== "/#contato" &&
-            (pathname === link.href ||
-              (link.href !== "/" && pathname.startsWith(link.href)));
-          return (
+  const isActive = (href) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+
+  return (
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
+      <div className="container site-header__inner">
+        <Link href="/" className="brand" aria-label="Cinema com o Rafa, página inicial">
+          Cinema <em>com o Rafa</em>
+        </Link>
+
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={open}
+          aria-controls="menu-principal"
+          aria-label={open ? "Fechar menu" : "Abrir menu"}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <span className="nav-toggle__bars" aria-hidden="true" />
+        </button>
+
+        <nav id="menu-principal" className="nav" aria-label="Principal">
+          {LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`navbar-link ${isActive ? "navbar-link--active" : ""}`}
+              className="nav__link"
+              aria-current={isActive(link.href) ? "page" : undefined}
             >
               {link.label}
             </Link>
-          );
-        })}
-
-        <span className="nav-divider" aria-hidden="true" />
-
-        {socials.map((s) => (
-          <a
-            key={s.href}
-            href={s.href}
-            target="_blank"
-            rel="noreferrer"
-            className="nav-social"
-            aria-label={s.label}
-            title={s.label}
-          >
-            {s.svg}
+          ))}
+          <a href="#contato" className="nav__link" onClick={() => setOpen(false)}>
+            Contato
           </a>
-        ))}
-      </nav>
+
+          <span className="nav__divider" aria-hidden="true" />
+
+          <div className="nav__socials">
+            {SOCIALS.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nav__social"
+                aria-label={`${s.label} (abre em nova aba)`}
+                title={s.label}
+              >
+                {ICONS[s.label]}
+              </a>
+            ))}
+          </div>
+        </nav>
+      </div>
     </header>
   );
 }

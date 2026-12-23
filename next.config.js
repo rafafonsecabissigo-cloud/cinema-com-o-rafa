@@ -15,7 +15,6 @@ const nextConfig = {
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "a.ltrbxd.com" },
       { protocol: "https", hostname: "image.tmdb.org" },
-      { protocol: "https", hostname: "i.postimg.cc" },
       { protocol: "https", hostname: "upload.wikimedia.org" }
     ]
   }

@@ -1,10 +1,10 @@
 import Image from "next/image";
-import Link from "next/link";
-import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
+import Navbar from "../../components/Navbar";
+import { AUTHOR_PHOTO, CONTACT_EMAIL, SOCIALS } from "../../lib/site";
 
 export const metadata = {
-  title: "Sobre | Cinema com o Rafa",
+  title: "Sobre",
   description: "Rafael Bissigo escreve críticas de cinema em João Pessoa (PB). Quem escreve o Cinema com o Rafa."
 };
 
@@ -12,66 +12,83 @@ export default function SobrePage() {
   return (
     <>
       <Navbar />
-      <main className="sobre-page" style={{ paddingTop: '80px' }}>
-        
-        {/* Bloco idêntico ao "Quem Escreve" da Home, adaptado para o topo */}
-        <section className="home-about" style={{ borderTop: 'none', margin: '0 0 56px' }}>
-          <div className="home-about-left">
-            <p className="home-about-kicker">Quem escreve</p>
-            <h1 className="home-about-title">Rafael<br /><em>Bissigo</em></h1>
-            
-            <div className="home-author-links" style={{ alignItems: 'flex-start', marginTop: '24px' }}>
-              <a href="mailto:cinemacomorafa@gmail.com" className="home-author-link">E-mail ↗</a>
-              <a href="https://letterboxd.com/bissigorafael/" target="_blank" rel="noopener noreferrer" className="home-author-link">Letterboxd ↗</a>
-              <a href="https://www.instagram.com/rafabissigo" target="_blank" rel="noopener noreferrer" className="home-author-link">Instagram ↗</a>
-              <a href="https://x.com/cinemacomorafa" target="_blank" rel="noopener noreferrer" className="home-author-link">X / Twitter ↗</a>
+      <main id="conteudo" className="container page">
+        <div className="about">
+          <aside className="about__aside">
+            <div className="about__photo media">
+              <Image src={AUTHOR_PHOTO} alt="Rafael Bissigo" fill priority sizes="(max-width: 640px) 96px, (max-width: 900px) 120px, 300px" />
             </div>
-          </div>
+            <div>
+              <p className="about__name">
+                Rafael <em>Bissigo</em>
+              </p>
+              <p className="about__role">Crítico independente · João Pessoa, PB</p>
+            </div>
+            <div className="about__links">
+              <a href={`mailto:${CONTACT_EMAIL}`}>E-mail</a>
+              {SOCIALS.map((s) => (
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
+                  {s.label === "X" ? "X / Twitter" : s.label} ↗
+                </a>
+              ))}
+            </div>
+          </aside>
 
-          <div className="home-about-body">
-            <div style={{ marginBottom: '30px' }}>
-               <Image
-                 src="https://i.postimg.cc/8sQPwTcv/WhatsApp-Image-2026-03-30-at-11-03-36-(1).jpg"
-                 alt="Rafael Bissigo"
-                 className="sobre-foto"
-                 width={200}
-                 height={200}
-                 priority
-               />
-            </div>
-            
-            {/* Citação no estilo da Home */}
-             <div className="home-quote-band" style={{ padding: '0 0 30px', borderBottom: 'none', gap: '15px' }}>
-              <span className="home-quote-mark" style={{ fontSize: '3rem', lineHeight: '1' }}>"</span>
-              <blockquote className="home-quote-text" style={{ fontSize: '1.2rem' }}>
-                A verdadeira viagem de descobrimento não consiste em procurar novas paisagens, mas em ter novos olhos.
-                <cite>— Marcel Proust</cite>
-              </blockquote>
-            </div>
+          <div className="about__body">
+            <p className="kicker kicker--line">Quem escreve</p>
+            <h1>Sobre o Cinema com o Rafa</h1>
 
-            <p className="home-about-lead">
-              Filme, pra mim, sempre foi um jeito de esquecer os problemas por duas horas. Escrever sobre eles veio depois.
-            </p>
-            <p className="home-about-text">
-              O <strong>Cinema com o Rafa</strong> reúne as críticas que eu escrevo no Letterboxd e no Instagram. Escrevo do jeito que falo: conto o que o filme me fez pensar e o que estava acontecendo na minha vida quando assisti.
-            </p>
-            <p className="home-about-text">
-              Quando um filme me toca, não consigo separar o que vejo na tela do que vivo fora dela. Foi assim com Whiplash, que vi pela primeira vez em 2018 e até hoje é o meu filme favorito.
-            </p>
-            <p className="home-about-text">
-              Escrevo de João Pessoa (PB) sobre filmes de várias épocas e países, do cinema mudo de Buster Keaton ao neorrealismo italiano e aos filmes de Kleber Mendonça Filho. As críticas são para quem gosta de cinema, entendendo muito ou pouco do assunto.
+            <p className="about__lead">
+              Filme, pra mim, sempre foi um jeito de esquecer os problemas por duas horas. Escrever sobre
+              eles veio depois.
             </p>
 
-            <div style={{ marginTop: '30px', borderTop: '1px solid var(--glass-border)', paddingTop: '30px' }}>
-              <h2 style={{ fontFamily: 'var(--font-heading), serif', color: 'var(--accent-color)', fontSize: '1.2rem', marginBottom: '10px' }}>Festivais e cabines</h2>
-              <p className="home-about-text">
-                 As críticas saem em português e em inglês. Tenho interesse em cobrir festivais, cabines de imprensa e lançamentos. Para pedir credencial ou mandar material, escreva para o e-mail aqui em cima.
+            <div className="about__text">
+              <p>
+                O <strong>Cinema com o Rafa</strong> reúne as críticas que eu escrevo no Letterboxd e no
+                Instagram. Escrevo do jeito que falo: conto o que o filme me fez pensar e o que estava
+                acontecendo na minha vida quando assisti.
+              </p>
+              <p>
+                Quando um filme me toca, não consigo separar o que vejo na tela do que vivo fora dela. Foi
+                assim com Whiplash, que vi pela primeira vez em 2018 e até hoje é o meu filme favorito.
+              </p>
+              <p>
+                Escrevo de João Pessoa (PB) sobre filmes de várias épocas e países, do cinema mudo de Buster
+                Keaton ao neorrealismo italiano e aos filmes de Kleber Mendonça Filho. As críticas são para
+                quem gosta de cinema, entendendo muito ou pouco do assunto.
               </p>
             </div>
 
-          </div>
-        </section>
+            <figure className="quote-band">
+              <span className="quote-band__mark" aria-hidden="true">
+                “
+              </span>
+              <div>
+                <blockquote>
+                  <p>
+                    A verdadeira viagem de descobrimento não consiste em procurar novas paisagens, mas em ter
+                    novos olhos.
+                  </p>
+                </blockquote>
+                <figcaption>
+                  <cite>Marcel Proust</cite>
+                </figcaption>
+              </div>
+            </figure>
 
+            <section className="about__box" aria-labelledby="titulo-festivais">
+              <h2 id="titulo-festivais">Festivais e cabines</h2>
+              <p>
+                As críticas saem em português e em inglês. Tenho interesse em cobrir festivais, cabines de
+                imprensa e lançamentos. Para pedir credencial ou mandar material, escreva para o e-mail.
+              </p>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn--primary">
+                {CONTACT_EMAIL}
+              </a>
+            </section>
+          </div>
+        </div>
       </main>
       <Footer />
     </>
