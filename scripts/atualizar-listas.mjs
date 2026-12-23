@@ -187,6 +187,62 @@ async function fillPosters(items, label) {
   }
 }
 
+// ── Capa das listas ────────────────────────────────────────────────────────
+// A capa de cada lista é uma cena (backdrop do TMDB) do 1º filme da lista. Na lista do
+// diário, que segue a ordem em que os filmes foram vistos, usa o filme visto mais
+// recentemente. Se o filme não tiver cena no TMDB, tenta os próximos da lista.
+// A capa só é buscada de novo quando o filme da capa muda (heroFilm guarda qual é).
+const backdropCache = new Map();
+
+async function findBackdrop(name, year) {
+  const k = key(name, year);
+  if (backdropCache.has(k)) return backdropCache.get(k);
+  const y = Number(year);
+  const near = (r, tol) => (y ? Math.abs(releaseYear(r) - y) <= tol : true);
+  let hit;
+  for (const type of ["movie", "tv"]) {
+    const res = (await tmdbGet(`search/${type}`, { query: name, include_adult: "false" })).results || [];
+    const ok = res.filter((r) => r.backdrop_path);
+    hit = ok.find((r) => near(r, 0)) || ok.find((r) => near(r, 1));
+    if (hit) break;
+  }
+  const url = hit ? `https://image.tmdb.org/t/p/w1280${hit.backdrop_path}` : "";
+  backdropCache.set(k, url);
+  return url;
+}
+
+async function fillHeroes(lists) {
+  if (!TMDB_TOKEN && !TMDB_API_KEY) return false;
+  let changed = false;
+  for (const list of lists) {
+    const items = [...(list.items || [])];
+    if (list.groupByMonth) items.reverse();
+    const first = items[0];
+    if (!first) continue;
+    const isTmdb = (list.heroImage || "").includes("image.tmdb.org");
+    if (isTmdb && list.heroCaption && list.heroFilm === (first.link || first.title)) continue;
+    for (const item of items.slice(0, 5)) {
+      try {
+        const url =
+          (item.lbName && (await findBackdrop(item.lbName, item.year))) ||
+          (await findBackdrop(item.title, item.year));
+        if (url) {
+          list.heroImage = url;
+          list.heroFilm = first.link || first.title;
+          list.heroCaption = item.year ? `${item.title} (${item.year})` : item.title;
+          changed = true;
+          console.log(`[listas] ${list.slug}: capa com cena de "${item.title}".`);
+          break;
+        }
+      } catch (err) {
+        console.warn(`[listas] ${list.slug}: capa não atualizada (${err.message}).`);
+        break;
+      }
+    }
+  }
+  return changed;
+}
+
 function fromList(entries, ctx, { notas }) {
   return entries.map((x, i) => {
     const item = { rank: i + 1, ...makeItem({ name: x.Name, year: x.Year, link: x.URL }, ctx) };
@@ -264,7 +320,7 @@ async function main() {
           category: cfg.categoria || "Outras Listas",
           quote: meta.Description ? `"${meta.Description.replace(/\s*\n\s*/g, " / ")}"` : "",
           description: meta.Description || "",
-          heroImage: lists[0]?.heroImage || "",
+          heroImage: "",
           items: []
         };
         lists.push(list);
@@ -295,6 +351,8 @@ async function main() {
       console.warn(`[listas] ${cfg.slug}: erro (${err.message}), lista mantida.`);
     }
   }
+
+  if (await fillHeroes(lists)) changed = true;
 
   if (changed) {
     fs.writeFileSync(LISTS_JSON, JSON.stringify(lists, null, 2) + "\n", "utf8");

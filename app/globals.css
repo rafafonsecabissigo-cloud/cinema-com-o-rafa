@@ -473,6 +473,76 @@ article h2 {
   font-family: var(--font-heading), serif;
 }
 
+/* Capa das listas e críticas: cena do filme em preto e branco com tom dourado, vinheta e grão */
+.cine-hero {
+  height: 60vh;
+  min-height: 440px;
+}
+
+.cine-hero .hero-bg-image {
+  filter: grayscale(1) contrast(1.15) brightness(0.6);
+  transform: scale(1.04);
+}
+
+.cine-hero::before {
+  background:
+    radial-gradient(ellipse at center, rgba(11, 11, 15, 0.15) 0%, rgba(11, 11, 15, 0.75) 75%),
+    linear-gradient(to bottom, rgba(11, 11, 15, 0.35) 0%, rgba(11, 11, 15, 0.1) 45%, rgba(11, 11, 15, 1) 100%);
+}
+
+.cine-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-color: rgba(212, 175, 55, 0.22);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.cine-hero .critica-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--accent-color);
+}
+
+.cine-hero .critica-meta::before,
+.cine-hero .critica-meta::after {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.cine-hero .critica-hero-content h1 {
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.7);
+  line-height: 1.1;
+}
+
+.cine-hero .hero-quote {
+  color: #c9c9d1;
+  max-width: 60ch;
+  margin: 1rem auto 0;
+}
+
+.cine-hero-caption {
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+  z-index: 2;
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
 .critica-meta {
   font-size: 1.2rem;
   color: #a0a0ab;

@@ -34,12 +34,13 @@ export default function ReviewPage({ params }) {
     <>
       <Navbar />
 
-      <div className="critica-hero">
+      <div className="critica-hero cine-hero">
         <Image
           src={normalizeImagePath(review.heroImage)}
           alt={`Cena de ${review.title}`}
           fill
           priority
+          sizes="100vw"
           className="hero-bg-image"
         />
         <div className="critica-hero-content">
