@@ -56,7 +56,7 @@ export default function SobrePage() {
               O <strong>Cinema com o Rafa</strong> reúne as críticas que eu escrevo no Letterboxd e no Instagram. Escrevo do jeito que falo: conto o que o filme me fez pensar e o que estava acontecendo na minha vida quando assisti.
             </p>
             <p className="home-about-text">
-              Quando um filme me toca, não consigo separar o que vejo na tela do que vivo fora dela. Foi assim com Whiplash, que vi pela primeira vez em 2018 e até hoje é o meu filme favorito, e com Shithouse, que me ajudou a encarar a solidão do começo da faculdade.
+              Quando um filme me toca, não consigo separar o que vejo na tela do que vivo fora dela. Foi assim com Whiplash, que vi pela primeira vez em 2018 e até hoje é o meu filme favorito.
             </p>
             <p className="home-about-text">
               Moro em João Pessoa e vejo de tudo: comédia muda do Buster Keaton, neorrealismo italiano, curta do Kleber Mendonça Filho, show do Oasis. Não precisa entender de cinema para ler o que escrevo aqui.
