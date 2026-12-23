@@ -34,7 +34,7 @@ export default function ListaPage({ params }) {
     <>
       <Navbar />
 
-      <div className="critica-hero">
+      <div className="critica-hero lista-hero">
         {list.heroImage ? (
           <Image
             src={normalizeImagePath(list.heroImage)}
@@ -50,6 +50,9 @@ export default function ListaPage({ params }) {
           <h1>{list.title}</h1>
           {list.quote ? <p className="hero-quote">{list.quote}</p> : null}
         </div>
+        {list.heroImage && list.heroCaption ? (
+          <p className="lista-hero-caption">Cena: {list.heroCaption}</p>
+        ) : null}
       </div>
 
       <main className="critica-container">

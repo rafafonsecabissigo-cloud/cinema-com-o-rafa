@@ -220,7 +220,7 @@ async function fillHeroes(lists) {
     const first = items[0];
     if (!first) continue;
     const isTmdb = (list.heroImage || "").includes("image.tmdb.org");
-    if (isTmdb && list.heroFilm === (first.link || first.title)) continue;
+    if (isTmdb && list.heroCaption && list.heroFilm === (first.link || first.title)) continue;
     for (const item of items.slice(0, 5)) {
       try {
         const url =
@@ -229,6 +229,7 @@ async function fillHeroes(lists) {
         if (url) {
           list.heroImage = url;
           list.heroFilm = first.link || first.title;
+          list.heroCaption = item.year ? `${item.title} (${item.year})` : item.title;
           changed = true;
           console.log(`[listas] ${list.slug}: capa com cena de "${item.title}".`);
           break;
