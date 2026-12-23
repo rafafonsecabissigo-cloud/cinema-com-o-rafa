@@ -1,8 +1,8 @@
 "use client";
+
 import Image from "next/image";
 import { useState } from "react";
-
-const CONTACT_EMAIL = "cinemacomorafa@gmail.com";
+import { AUTHOR_PHOTO, CONTACT_EMAIL, SOCIALS } from "../lib/site";
 
 // Se um endpoint do Formspree estiver configurado (NEXT_PUBLIC_FORMSPREE_ENDPOINT na Vercel),
 // a mensagem é enviada direto. Sem ele, o formulário abre o app de e-mail do visitante
@@ -13,7 +13,7 @@ function openMailClient(data) {
   const nome = data.get("nome") || "";
   const email = data.get("email") || "";
   const mensagem = data.get("mensagem") || "";
-  const subject = `Contato pelo site — ${nome}`;
+  const subject = `Contato pelo site: ${nome}`;
   const body = `${mensagem}\n\n${nome}\n${email}`;
   window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
@@ -23,7 +23,7 @@ export default function Footer() {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    const form = e.target;
+    const form = e.currentTarget;
     const data = new FormData(form);
 
     if (!FORMSPREE_ENDPOINT) {
@@ -37,7 +37,7 @@ export default function Footer() {
       const res = await fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
         body: data,
-        headers: { Accept: "application/json" },
+        headers: { Accept: "application/json" }
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setStatus("sent");
@@ -48,91 +48,87 @@ export default function Footer() {
   }
 
   return (
-    <footer id="contato" className="footer">
-
-      <div className="footer-main">
-
-        <div className="footer-bio">
-          <div className="footer-bio-author">
+    <footer id="contato" className="site-footer">
+      <div className="container site-footer__main">
+        <div>
+          <div className="footer-author">
             <Image
-              src="https://i.postimg.cc/8sQPwTcv/WhatsApp-Image-2026-03-30-at-11-03-36-(1).jpg"
+              src={AUTHOR_PHOTO}
               alt="Rafael Bissigo"
-              className="footer-avatar"
+              className="footer-author__photo"
               width={56}
               height={56}
             />
             <div>
-              <p className="footer-author-name">Rafael Bissigo</p>
-              <p className="footer-author-role">Crítico independente · João Pessoa, PB</p>
+              <p className="footer-author__name">Rafael Bissigo</p>
+              <p className="footer-author__role">Crítico independente · João Pessoa, PB</p>
             </div>
           </div>
 
-          <p className="footer-bio-text">
-            Escrevo sobre os filmes que vejo e sobre o que eles mexem na minha
-            vida.
+          <p className="footer-bio">
+            Escrevo sobre os filmes que vejo e sobre o que eles mexem na minha vida.
           </p>
 
-          <div className="footer-email-block">
-            <span className="footer-email-label">Contato e credenciais de imprensa</span>
-            <a href="mailto:cinemacomorafa@gmail.com" className="footer-email-link">
-              cinemacomorafa@gmail.com
-            </a>
-          </div>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="footer-email">
+            {CONTACT_EMAIL}
+          </a>
 
-          <div className="footer-socials">
-            <a href="mailto:cinemacomorafa@gmail.com" className="footer-social-link">E-mail</a>
-            <a href="https://letterboxd.com/bissigorafael/" target="_blank" rel="noreferrer" className="footer-social-link">Letterboxd ↗</a>
-            <a href="https://www.instagram.com/rafabissigo" target="_blank" rel="noreferrer" className="footer-social-link">Instagram ↗</a>
-            <a href="https://x.com/cinemacomorafa" target="_blank" rel="noreferrer" className="footer-social-link">X / Twitter ↗</a>
+          <div className="footer-links">
+            {SOCIALS.map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
+                {s.label === "X" ? "X / Twitter" : s.label} ↗
+              </a>
+            ))}
           </div>
         </div>
 
-        <div className="footer-divider-v" aria-hidden="true" />
-
         <div className="footer-contact">
-          <p className="footer-contact-title">Fale comigo</p>
-          <p className="footer-contact-helper">
-            Sugestões, parcerias, cabines de imprensa ou recomendações de filmes?
-          </p>
+          <h2>Fale comigo</h2>
+          <p>Sugestões, parcerias, cabines de imprensa ou recomendações de filmes.</p>
 
-          <form
-            onSubmit={handleSubmit}
-            className="footer-form"
-            aria-label="Formulário de contato"
-          >
-            <input type="text" name="nome" placeholder="Seu nome" className="footer-input" required />
-            <input type="email" name="email" placeholder="Seu e-mail" className="footer-input" required />
-            <textarea name="mensagem" rows="4" placeholder="Escreva sua mensagem..." className="footer-input footer-textarea" required />
+          <form onSubmit={handleSubmit} className="footer-form" aria-label="Formulário de contato">
+            <label>
+              Nome
+              <input type="text" name="nome" autoComplete="name" className="field" required />
+            </label>
+            <label>
+              E-mail
+              <input type="email" name="email" autoComplete="email" className="field" required />
+            </label>
+            <label className="full">
+              Mensagem
+              <textarea name="mensagem" rows="4" className="field" required />
+            </label>
 
-            {(status === "idle" || status === "mail") && (
-              <button type="submit" className="footer-btn">Enviar mensagem</button>
-            )}
-            {status === "mail" && (
-              <p className="footer-status footer-status--ok">
-                Seu app de e-mail foi aberto com a mensagem pronta. Se não abriu, escreva para{" "}
-                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
-              </p>
-            )}
-            {status === "sending" && (
-              <button type="button" disabled className="footer-btn footer-btn--disabled">Enviando...</button>
-            )}
-            {status === "sent" && (
-              <p className="footer-status footer-status--ok">✓ Mensagem enviada! Responderei em breve.</p>
-            )}
-            {status === "error" && (
-              <p className="footer-status footer-status--err">
-                Erro ao enviar. Escreva direto para <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
-              </p>
-            )}
+            <button type="submit" className="btn btn--primary" disabled={status === "sending"}>
+              {status === "sending" ? "Enviando…" : "Enviar mensagem"}
+            </button>
+
+            <div aria-live="polite" className="full">
+              {status === "mail" && (
+                <p className="footer-status">
+                  Seu app de e-mail foi aberto com a mensagem pronta. Se não abriu, escreva para{" "}
+                  <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+                </p>
+              )}
+              {status === "sent" && (
+                <p className="footer-status">Mensagem enviada. Obrigado, respondo em breve.</p>
+              )}
+              {status === "error" && (
+                <p className="footer-status footer-status--err">
+                  Não foi possível enviar. Escreva direto para{" "}
+                  <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+                </p>
+              )}
+            </div>
           </form>
         </div>
       </div>
 
-      <div className="footer-bottom">
-        <span className="footer-copy">© {new Date().getFullYear()} Cinema com o Rafa</span>
-        <span className="footer-copy">João Pessoa · PB · Brasil</span>
+      <div className="container site-footer__bottom">
+        <span>© {new Date().getFullYear()} Cinema com o Rafa</span>
+        <span>João Pessoa · PB · Brasil</span>
       </div>
-
     </footer>
   );
 }

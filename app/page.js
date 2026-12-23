@@ -1,131 +1,139 @@
 import Image from "next/image";
 import Link from "next/link";
-import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { formatDate, getReviews, normalizeImagePath } from "../lib/data";
+import ListCard from "../components/ListCard";
+import Navbar from "../components/Navbar";
+import { getListSummaries, getReviews, normalizeImagePath, starsLabel } from "../lib/data";
 
 export const metadata = {
-  title: "Cinema com o Rafa | Crítica Cinematográfica",
-  description:
-    "Críticas e listas de filmes por Rafael Bissigo, em português e inglês.",
+  title: { absolute: "Cinema com o Rafa | Críticas de cinema" }
 };
 
+// Listas mostradas na página inicial; se alguma deixar de existir, entram as primeiras.
+const HOME_LISTS = ["2026-ranked", "films-that-changed-the-perception-of-life", "kleber-mendonca-filho-rankeado"];
+
 export default function HomePage() {
-  const reviews = getReviews() || [];
-  const featured = reviews.length > 0 ? reviews[0] : null;
-  const recentes = reviews.slice(1, 4);
+  const reviews = getReviews();
+  const featured = reviews[0];
+  const recent = reviews.slice(1, 5);
+
+  const allLists = getListSummaries();
+  const picked = HOME_LISTS.map((slug) => allLists.find((l) => l.slug === slug)).filter(Boolean);
+  const lists = picked.length === 3 ? picked : allLists.slice(0, 3);
 
   return (
     <>
       <Navbar />
 
-      <main className="home-main">
-
-        {/* ── HERO ── */}
-        <section className="home-hero">
-          <div className="home-hero-left">
-            <p className="home-kicker">
-              <span className="home-kicker-line" />
-              Crítica Cinematográfica
-            </p>
+      <main id="conteudo">
+        <section className="container home-hero">
+          <div>
+            <p className="kicker kicker--line">Crítica de cinema · João Pessoa</p>
             <h1 className="home-title">
-              Cinema<br /><em>com o Rafa</em>
+              Cinema <em>com o Rafa</em>
             </h1>
-            <p className="home-desc">
-              Um espaço editorial de crítica cinematográfica com voz autoral,
-              foco em curadoria e cobertura para festivais. Publicações em
-              português e inglês.
+            <p className="home-lead">
+              Críticas e listas de Rafael Bissigo, do cinema mudo de Buster Keaton aos lançamentos
+              do ano. Em português e inglês.
             </p>
-            <div className="home-btns">
-              <Link href="/criticas" className="btn-primary-cine">Ler Críticas</Link>
-              <Link href="/listas" className="btn-ghost-cine">Explorar Listas →</Link>
+            <div className="home-actions">
+              <Link href="/criticas" className="btn btn--primary">
+                Ler as críticas
+              </Link>
+              <Link href="/listas" className="btn btn--ghost">
+                Ver as listas
+              </Link>
             </div>
           </div>
 
-          <div className="home-hero-right">
-            {featured && (
-              <Link href={`/criticas/${featured.slug}`} className="home-featured-frame">
-                <div className="home-featured-poster-wrap">
-                  <Image
-                    src={normalizeImagePath(featured.posterImage)}
-                    alt={featured.title}
-                    fill
-                    className="object-cover"
-                    priority
-                  />
-                  <div className="home-featured-overlay" />
-                  <div className="home-featured-info">
-                    <p className="home-featured-label">Crítica em destaque</p>
-                    <p className="home-featured-title">{featured.title}</p>
-                    <p className="home-featured-meta">{featured.year} · {featured.director}</p>
-                  </div>
-                </div>
-                <div className="home-featured-badge">
-                  <span className="home-featured-badge-stars">{featured.rating}</span>
-                  <span className="home-featured-badge-tag">obra-prima</span>
-                </div>
-              </Link>
-            )}
-          </div>
+          {featured ? (
+            <Link href={`/criticas/${featured.slug}`} className="feature">
+              <div className="poster">
+                <Image
+                  src={normalizeImagePath(featured.posterImage)}
+                  alt=""
+                  fill
+                  priority
+                  sizes="(max-width: 900px) 100vw, 360px"
+                />
+              </div>
+              <span className="feature__shade" aria-hidden="true" />
+              <span className="feature__stars stars" aria-label={starsLabel(featured.rating)}>
+                {featured.rating}
+              </span>
+              <div className="feature__body">
+                <p className="feature__label">Crítica mais recente</p>
+                <p className="feature__title">{featured.title}</p>
+                <p className="feature__meta">
+                  {featured.year} · {featured.director}
+                </p>
+              </div>
+            </Link>
+          ) : null}
         </section>
 
-        {/* ── FAIXA DE METADADOS ── */}
-        <div className="home-meta-strip">
-          <span className="home-meta-tag">João Pessoa · PB</span>
-          <span className="home-meta-divider" />
-          <span className="home-meta-tag">Crítico independente</span>
-          <span className="home-meta-divider" />
-          <span className="home-meta-tag">PT · EN</span>
-        </div>
+        {recent.length > 0 ? (
+          <section className="container section" aria-labelledby="titulo-criticas">
+            <header className="section__header">
+              <div>
+                <p className="kicker">Diário</p>
+                <h2 id="titulo-criticas" className="section__title">
+                  Últimas críticas
+                </h2>
+              </div>
+              <Link href="/criticas" className="link-arrow">
+                Todas as críticas <span aria-hidden="true">→</span>
+              </Link>
+            </header>
 
-        {/* ── CITAÇÃO ── */}
-        <div className="home-quote-band">
-          <span className="home-quote-mark">"</span>
-          <blockquote className="home-quote-text">
-            A verdadeira viagem de descobrimento não consiste em procurar novas
-            paisagens, mas em ter novos olhos.
-            <cite>— Marcel Proust</cite>
-          </blockquote>
-        </div>
-
-        {/* ── ÚLTIMAS CRÍTICAS ── */}
-        <section className="home-section">
-          <div className="home-section-header">
-            <h2 className="home-section-title">Últimas Críticas</h2>
-            <Link href="/criticas" className="home-section-link">Ver todas →</Link>
-          </div>
-
-          <div className="home-reviews-grid">
-            {recentes.length > 0 ? (
-              recentes.map((review, i) => (
-                <Link
-                  key={review.slug}
-                  href={`/criticas/${review.slug}`}
-                  className={`home-review-card${i === 0 ? " home-review-card--featured" : ""}`}
-                >
-                  <div className="home-review-img">
+            <div className="tiles">
+              {recent.map((review) => (
+                <Link key={review.slug} href={`/criticas/${review.slug}`} className="tile">
+                  <div className="poster">
                     <Image
                       src={normalizeImagePath(review.posterImage)}
-                      alt={review.title}
+                      alt=""
                       fill
-                      className="object-cover"
+                      sizes="(max-width: 640px) 60vw, (max-width: 1100px) 25vw, 280px"
                     />
                   </div>
-                  <div className="home-review-body">
-                    <span className="estrelas home-review-stars">{review.rating}</span>
-                    <p className="home-review-year">{review.year} · {review.director}</p>
-                    <p className="home-review-date">Assistido em {formatDate(review.watchedDate)}</p>
-                    <p className="home-review-title">{review.title}</p>
-                    <p className="home-review-summary">{review.summary}</p>
+                  <h3 className="tile__title">{review.title}</h3>
+                  <div className="tile__meta">
+                    <span>
+                      {review.year} · {review.director}
+                    </span>
+                    <span className="stars" aria-label={starsLabel(review.rating)}>
+                      {review.rating}
+                    </span>
                   </div>
+                  <p className="tile__summary">{review.summary}</p>
                 </Link>
-              ))
-            ) : (
-              <p className="no-results">Nenhuma crítica disponível ainda.</p>
-            )}
-          </div>
-        </section>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
+        {lists.length > 0 ? (
+          <section className="container section" aria-labelledby="titulo-listas">
+            <header className="section__header">
+              <div>
+                <p className="kicker">Curadoria</p>
+                <h2 id="titulo-listas" className="section__title">
+                  Listas
+                </h2>
+              </div>
+              <Link href="/listas" className="link-arrow">
+                Todas as listas <span aria-hidden="true">→</span>
+              </Link>
+            </header>
+
+            <div className="list-grid">
+              {lists.map((list) => (
+                <ListCard key={list.slug} list={list} />
+              ))}
+            </div>
+          </section>
+        ) : null}
       </main>
 
       <Footer />

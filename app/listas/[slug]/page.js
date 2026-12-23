@@ -12,54 +12,60 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }) {
   const list = getListBySlug(params.slug);
-
-  if (!list) {
-    return { title: "Lista não encontrada | Cinema com o Rafa" };
-  }
+  if (!list) return { title: "Lista não encontrada" };
 
   return {
-    title: `${list.title} | Cinema com o Rafa`,
-    description: list.description
+    title: list.title,
+    description: list.description,
+    openGraph: {
+      title: `${list.title} | Cinema com o Rafa`,
+      description: list.description,
+      images: list.heroImage ? [{ url: normalizeImagePath(list.heroImage) }] : undefined
+    }
   };
 }
 
 export default function ListaPage({ params }) {
   const list = getListBySlug(params.slug);
+  if (!list) notFound();
 
-  if (!list) {
-    notFound();
-  }
+  const count = list.items.length;
 
   return (
     <>
       <Navbar />
 
-      <div className="critica-hero cine-hero">
-        {list.heroImage ? (
-          <Image
-            src={normalizeImagePath(list.heroImage)}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="hero-bg-image"
-          />
-        ) : null}
-        <div className="critica-hero-content">
-          <div className="critica-meta">{list.category}</div>
-          <h1>{list.title}</h1>
-          {list.quote ? <p className="hero-quote">{list.quote}</p> : null}
-        </div>
-        {list.heroImage && list.heroCaption ? (
-          <p className="cine-hero-caption">{list.heroLabel || "Cena"}: {list.heroCaption}</p>
-        ) : null}
-      </div>
+      <main id="conteudo">
+        <header className="cine-hero">
+          {list.heroImage ? (
+            <div className="cine-hero__media">
+              <Image src={normalizeImagePath(list.heroImage)} alt="" fill priority sizes="100vw" />
+            </div>
+          ) : null}
+          <div className="container cine-hero__content">
+            <p className="kicker kicker--line">{list.category}</p>
+            <h1 className="cine-hero__title">{list.title}</h1>
+            {list.quote ? <p className="cine-hero__quote">{list.quote}</p> : null}
+          </div>
+          {list.heroImage && list.heroCaption ? (
+            <p className="cine-hero__caption">
+              {list.heroLabel || "Cena"}: {list.heroCaption}
+            </p>
+          ) : null}
+        </header>
 
-      <main className="critica-container">
-        <Link href="/listas" className="btn-voltar">
-          ← Voltar para Listas
-        </Link>
-        <MovieTable items={list.items} groupByMonth={Boolean(list.groupByMonth)} />
+        <div className="container list-body">
+          <div className="list-summary">
+            <Link href="/listas" className="back-link">
+              <span aria-hidden="true">←</span> Todas as listas
+            </Link>
+            <p>
+              {count} {count === 1 ? "filme" : "filmes"} · títulos abrem no Letterboxd
+            </p>
+          </div>
+          {list.description ? <p className="visually-hidden">{list.description}</p> : null}
+          <MovieTable items={list.items} groupByMonth={Boolean(list.groupByMonth)} />
+        </div>
       </main>
 
       <Footer />
