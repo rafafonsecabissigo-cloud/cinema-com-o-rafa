@@ -1496,6 +1496,9 @@ select.field option {
 
 .about__name {
   margin-top: var(--s-5);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
   font-size: var(--fs-xl);
 }
 

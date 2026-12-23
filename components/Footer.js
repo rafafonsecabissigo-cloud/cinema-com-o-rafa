@@ -2,21 +2,16 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { AUTHOR_PHOTO, CONTACT_EMAIL, SOCIALS } from "../lib/site";
+import { AUTHOR_AVATAR, CONTACT_EMAIL, SOCIALS } from "../lib/site";
 
-// Se um endpoint do Formspree estiver configurado (NEXT_PUBLIC_FORMSPREE_ENDPOINT na Vercel),
-// a mensagem é enviada direto. Sem ele, o formulário abre o app de e-mail do visitante
-// com a mensagem já preenchida, para nenhuma mensagem se perder.
-const FORMSPREE_ENDPOINT = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || "";
-
-function openMailClient(data) {
-  const nome = data.get("nome") || "";
-  const email = data.get("email") || "";
-  const mensagem = data.get("mensagem") || "";
-  const subject = `Contato pelo site: ${nome}`;
-  const body = `${mensagem}\n\n${nome}\n${email}`;
-  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
+// As mensagens vão direto para o e-mail pelo FormSubmit (formsubmit.co), que não pede conta
+// nem chave. Na primeira mensagem, o FormSubmit manda um e-mail de ativação para
+// CONTACT_EMAIL; depois de clicar no link, as mensagens passam a chegar normalmente.
+// Para usar outro serviço (como o Formspree), defina NEXT_PUBLIC_FORM_ENDPOINT na Vercel.
+const FORM_ENDPOINT =
+  process.env.NEXT_PUBLIC_FORM_ENDPOINT ||
+  process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT ||
+  `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
 export default function Footer() {
   const [status, setStatus] = useState("idle");
@@ -26,20 +21,32 @@ export default function Footer() {
     const form = e.currentTarget;
     const data = new FormData(form);
 
-    if (!FORMSPREE_ENDPOINT) {
-      openMailClient(data);
-      setStatus("mail");
-      return;
-    }
+    // Campo invisível: só robôs de spam preenchem.
+    if (data.get("_honey")) return;
+
+    const nome = String(data.get("nome") || "").trim();
+    const payload = {
+      nome,
+      email: String(data.get("email") || "").trim(),
+      mensagem: String(data.get("mensagem") || "").trim(),
+      _subject: `Contato pelo site: ${nome}`,
+      _replyto: String(data.get("email") || "").trim(),
+      _template: "table",
+      _captcha: "false"
+    };
 
     setStatus("sending");
     try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
+      const res = await fetch(FORM_ENDPOINT, {
         method: "POST",
-        body: data,
-        headers: { Accept: "application/json" }
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json().catch(() => ({}));
+      // O FormSubmit responde 200 com success "false" quando algo dá errado.
+      if (!res.ok || json.success === "false" || json.success === false) {
+        throw new Error(json.message || `HTTP ${res.status}`);
+      }
       setStatus("sent");
       form.reset();
     } catch {
@@ -53,7 +60,7 @@ export default function Footer() {
         <div>
           <div className="footer-author">
             <Image
-              src={AUTHOR_PHOTO}
+              src={AUTHOR_AVATAR}
               alt="Rafael Bissigo"
               className="footer-author__photo"
               width={56}
@@ -95,6 +102,14 @@ export default function Footer() {
               E-mail
               <input type="email" name="email" autoComplete="email" className="field" required />
             </label>
+            <input
+              type="text"
+              name="_honey"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="visually-hidden"
+            />
             <label className="full">
               Mensagem
               <textarea name="mensagem" rows="4" className="field" required />
@@ -105,18 +120,12 @@ export default function Footer() {
             </button>
 
             <div aria-live="polite" className="full">
-              {status === "mail" && (
-                <p className="footer-status">
-                  Seu app de e-mail foi aberto com a mensagem pronta. Se não abriu, escreva para{" "}
-                  <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
-                </p>
-              )}
               {status === "sent" && (
-                <p className="footer-status">Mensagem enviada. Obrigado, respondo em breve.</p>
+                <p className="footer-status">Mensagem enviada. Obrigado! Respondo pelo e-mail que você deixou.</p>
               )}
               {status === "error" && (
                 <p className="footer-status footer-status--err">
-                  Não foi possível enviar. Escreva direto para{" "}
+                  Não foi possível enviar agora. Tente de novo ou escreva direto para{" "}
                   <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
                 </p>
               )}
