@@ -68,9 +68,8 @@ export default function Footer() {
           </div>
 
           <p className="footer-bio-text">
-            Crítico e apaixonado pelo cinema. Minha relação com a sétima arte nasce
-            tanto do encantamento na poltrona quanto da curiosidade pelos bastidores
-            da criação.
+            Escrevo sobre os filmes que vejo e sobre o que eles mexem na minha
+            vida.
           </p>
 
           <div className="footer-email-block">

@@ -5,7 +5,7 @@ import Footer from "../../components/Footer";
 
 export const metadata = {
   title: "Sobre | Cinema com o Rafa",
-  description: "Rafael Bissigo é crítico de cinema baseado em João Pessoa (PB). Conheça o autor do Cinema com o Rafa."
+  description: "Rafael Bissigo escreve críticas de cinema em João Pessoa (PB). Quem escreve o Cinema com o Rafa."
 };
 
 export default function SobrePage() {
@@ -50,37 +50,22 @@ export default function SobrePage() {
             </div>
 
             <p className="home-about-lead">
-              O cinema entrou na minha vida como uma paixão — e ficou como uma forma de enxergar o mundo.
+              Filme, pra mim, sempre foi um jeito de esquecer os problemas por duas horas. Escrever sobre eles veio depois.
             </p>
             <p className="home-about-text">
-              O <strong>Cinema com o Rafa</strong> nasceu da vontade de criar um espaço de crítica cinematográfica séria, acessível e com voz própria. Aqui não há algoritmo ditando o que assistir — apenas olhares atentos sobre filmes que merecem ser discutidos.
+              O <strong>Cinema com o Rafa</strong> reúne as críticas que eu escrevo no Letterboxd e no Instagram. Escrevo do jeito que falo: conto o que o filme me fez pensar e o que estava acontecendo na minha vida quando assisti.
             </p>
             <p className="home-about-text">
-              Cresci percebendo que cada filme carrega mensagens diretas e indiretas, e que essas mensagens têm o poder de mudar perspectivas. Quando um filme me toca, não consigo separar o que vejo na tela do que vivo fora dela. É dessa conexão que nascem as minhas críticas.
+              Quando um filme me toca, não consigo separar o que vejo na tela do que vivo fora dela. Foi assim com Whiplash, que vi pela primeira vez em 2018 e até hoje é o meu filme favorito, e com Shithouse, que me ajudou a encarar a solidão do começo da faculdade.
             </p>
             <p className="home-about-text">
-              Como jovem crítico baseado em João Pessoa, acredito que o cinema não precisa ser distante ou inacessível. Ele pode ser refúgio numa semana pesada, companhia numa tarde quieta, ou o empurrão que faltava para ver a vida com novos olhos. É essa proximidade que quero trazer para as novas gerações.
+              Moro em João Pessoa e vejo de tudo: comédia muda do Buster Keaton, neorrealismo italiano, curta do Kleber Mendonça Filho, show do Oasis. Não precisa entender de cinema para ler o que escrevo aqui.
             </p>
-
-            <div className="home-about-values">
-              <div className="home-about-value">
-                <span className="home-about-value-label">Conexão</span>
-                <span className="home-about-value-desc">Críticas que dialogam com a vida real</span>
-              </div>
-              <div className="home-about-value">
-                <span className="home-about-value-label">Acessibilidade</span>
-                <span className="home-about-value-desc">Cinema para todos, não só para iniciados</span>
-              </div>
-              <div className="home-about-value">
-                <span className="home-about-value-label">Amadurecimento</span>
-                <span className="home-about-value-desc">Cada filme como oportunidade de crescer</span>
-              </div>
-            </div>
 
             <div style={{ marginTop: '30px', borderTop: '1px solid var(--glass-border)', paddingTop: '30px' }}>
-              <h2 style={{ fontFamily: 'var(--font-heading), serif', color: 'var(--accent-color)', fontSize: '1.2rem', marginBottom: '10px' }}>Cobertura e Credenciais</h2>
+              <h2 style={{ fontFamily: 'var(--font-heading), serif', color: 'var(--accent-color)', fontSize: '1.2rem', marginBottom: '10px' }}>Festivais e cabines</h2>
               <p className="home-about-text">
-                 As críticas são publicadas em português e inglês, com o objetivo de alcançar públicos e festivais além das fronteiras do Brasil. Tenho interesse em cobrir festivais, cabines de imprensa e lançamentos. Para solicitações de credencial ou envio de material, fique à vontade para entrar em contato através do e-mail.
+                 As críticas saem em português e em inglês. Tenho interesse em cobrir festivais, cabines de imprensa e lançamentos. Para pedir credencial ou mandar material, escreva para o e-mail aqui em cima.
               </p>
             </div>
 
