@@ -6,7 +6,7 @@
     "category": "Rankings de Diretores",
     "quote": "\"When I have free time to watch a Buster Keaton movie, it means my day was sad and then became very happy and joyful.\"",
     "description": "O gênio da comédia silenciosa rankeado, do melhor ao... também ótimo, pois ele é incrível.",
-    "heroImage": "https://images.unsplash.com/photo-1594902903222-3f402ec35406?q=80&w=2069&auto=format&fit=crop",
+    "heroImage": "https://image.tmdb.org/t/p/w1280/tSipsYTp565LkopntX1lZNLPYHP.jpg",
     "items": [
       {
         "rank": 1,
@@ -162,7 +162,8 @@
         "posterImage": "https://image.tmdb.org/t/p/original/9Sj7Dit3I88asonYVCW6O5YUYtx.jpg",
         "link": "https://letterboxd.com/film/the-play-house/"
       }
-    ]
+    ],
+    "heroFilm": "https://boxd.it/298m"
   },
   {
     "slug": "cinematic-experiences-of-2026",
@@ -171,7 +172,7 @@
     "category": "Temporada 2026",
     "quote": "\"This list contains the films I had the opportunity to see on the big screen in 2026.\"",
     "description": "Os filmes que tive o privilégio de vivenciar na tela grande (cinema de rua e shoppings).",
-    "heroImage": "https://images.unsplash.com/photo-1517604401119-59e61dadacc4?q=80&w=2070&auto=format&fit=crop",
+    "heroImage": "https://image.tmdb.org/t/p/w1280/qKWDHofjMHPSEOTLaixkC9ZmjTT.jpg",
     "items": [
       {
         "rank": 1,
@@ -285,7 +286,8 @@
         "posterImage": "https://image.tmdb.org/t/p/w342/6pUSCeInGp4Ut3rqgPNWUrmKBUi.jpg",
         "link": "https://boxd.it/NzPA"
       }
-    ]
+    ],
+    "heroFilm": "https://boxd.it/Off0"
   },
   {
     "slug": "2026-ranked",
@@ -294,7 +296,7 @@
     "category": "Temporada 2026",
     "quote": "\"There was a girl like me / There was a boy like you…\"",
     "description": "Os lançamentos de 2026 que assisti, do meu favorito ao que menos gostei.",
-    "heroImage": "https://images.unsplash.com/photo-1517604401119-59e61dadacc4?q=80&w=2070&auto=format&fit=crop",
+    "heroImage": "https://image.tmdb.org/t/p/w1280/mFC8CT6L6PaoPc3s8WpvALPNLRD.jpg",
     "items": [
       {
         "rank": 1,
@@ -408,7 +410,8 @@
         "link": "https://boxd.it/Oags",
         "rating": 3.5
       }
-    ]
+    ],
+    "heroFilm": "https://boxd.it/NzPA"
   },
   {
     "slug": "films-that-changed-the-perception-of-life",
@@ -417,7 +420,7 @@
     "category": "Impacto Pessoal",
     "quote": "\"These are films that, when I watched them, ended up changing a bit of who I am.\"",
     "description": "Esses são os filmes que moldaram quem eu sou e me ajudaram em momentos difíceis.",
-    "heroImage": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=2050&auto=format&fit=crop",
+    "heroImage": "https://image.tmdb.org/t/p/w1280/fRGxZuo7jJUWQsVg9PREb98Aclp.jpg",
     "items": [
       {
         "rank": 1,
@@ -545,7 +548,8 @@
         "posterImage": "https://image.tmdb.org/t/p/w342/6pUSCeInGp4Ut3rqgPNWUrmKBUi.jpg",
         "link": "https://boxd.it/NzPA"
       }
-    ]
+    ],
+    "heroFilm": "https://boxd.it/7bQA"
   },
   {
     "slug": "kleber-mendonca-filho-rankeado",
@@ -554,7 +558,7 @@
     "category": "Rankings de Diretores",
     "quote": "A obra de um dos maiores cineastas brasileiros contemporâneos, organizada por preferência pessoal.",
     "description": "Ranking pessoal das obras de um dos nomes mais importantes do cinema brasileiro atual.",
-    "heroImage": "https://images.unsplash.com/photo-1598897066217-452ec6931722?q=80&w=2070&auto=format&fit=crop",
+    "heroImage": "https://image.tmdb.org/t/p/w1280/eeGRpU64sIrRApjWXvTpK5Lep2K.jpg",
     "items": [
       {
         "rank": 1,
@@ -689,7 +693,8 @@
         "posterImage": "https://image.tmdb.org/t/p/w342/pCKOZYtWsjh1AWQmhju9L6UiB7B.jpg",
         "link": "https://boxd.it/nidW"
       }
-    ]
+    ],
+    "heroFilm": "https://boxd.it/KkUE"
   },
   {
     "slug": "watch-in-27",
@@ -698,7 +703,7 @@
     "category": "Temporada 2027",
     "quote": "\"Simplesmente posso esquecer / Da guerra ou da paz / Uma eternidade / Uma tarde inteira.\"",
     "description": "A fila para o próximo ano: estreias aguardadas e clássicos que ainda devo a mim mesmo.",
-    "heroImage": "https://images.unsplash.com/photo-1542204113-e9354e710444?q=80&w=2070&auto=format&fit=crop",
+    "heroImage": "https://image.tmdb.org/t/p/w1280/12kgv64tdeBHGCtTsZAb7nNaJX5.jpg",
     "items": [
       {
         "rank": 1,
@@ -1015,7 +1020,8 @@
         "posterImage": "https://image.tmdb.org/t/p/w342/khadgoKp9eLBY4t0KcST5gzddk3.jpg",
         "link": "https://boxd.it/1gNk"
       }
-    ]
+    ],
+    "heroFilm": "https://boxd.it/V6SQ"
   },
   {
     "slug": "the-movies-ive-watched-in-2026",
@@ -1024,7 +1030,7 @@
     "category": "Temporada 2026",
     "quote": "\"take the time to make some sense…\"",
     "description": "O diário completo do ano: tudo o que assisti em 2026, mês a mês, com as minhas notas.",
-    "heroImage": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=2070&auto=format&fit=crop",
+    "heroImage": "https://image.tmdb.org/t/p/w1280/24Ov8wnusgnzXwjV1eDm0Lzo5da.jpg",
     "items": [
       {
         "rank": 1,
@@ -2086,6 +2092,7 @@
         "rating": 5
       }
     ],
-    "groupByMonth": true
+    "groupByMonth": true,
+    "heroFilm": "https://boxd.it/pUfA"
   }
 ]

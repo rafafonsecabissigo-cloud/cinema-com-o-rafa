@@ -35,13 +35,16 @@ export default function ListaPage({ params }) {
       <Navbar />
 
       <div className="critica-hero">
-        <Image
-          src={normalizeImagePath(list.heroImage)}
-          alt={`Capa da lista ${list.title}`}
-          fill
-          priority
-          className="hero-bg-image"
-        />
+        {list.heroImage ? (
+          <Image
+            src={normalizeImagePath(list.heroImage)}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="hero-bg-image"
+          />
+        ) : null}
         <div className="critica-hero-content">
           <div className="critica-meta">{list.category}</div>
           <h1>{list.title}</h1>

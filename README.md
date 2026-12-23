@@ -69,7 +69,11 @@ entrada em `letterboxd/config.json`:
 ```
 
 A lista é criada com o nome e a descrição do Letterboxd. Depois dá para
-ajustar título, citação, descrição e capa em `data/lists.json`.
+ajustar título, citação e descrição em `data/lists.json`.
+
+A capa de cada lista é uma cena do 1º filme dela, tirada do TMDB (na lista
+do diário, do filme visto mais recentemente). Ela muda sozinha no próximo
+build quando o 1º filme muda. Precisa da `TMDB_API_KEY`, como os pôsteres.
 `"notas": true` mostra a sua nota em cada filme, e `"diario": 2027` monta a
 lista a partir do diário daquele ano, agrupada por mês.
 
