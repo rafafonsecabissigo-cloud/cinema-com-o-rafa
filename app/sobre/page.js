@@ -23,7 +23,7 @@ export default function SobrePage() {
             <div className="home-author-links" style={{ alignItems: 'flex-start', marginTop: '24px' }}>
               <a href="mailto:cinemacomorafa@gmail.com" className="home-author-link">E-mail ↗</a>
               <a href="https://letterboxd.com/bissigorafael/" target="_blank" rel="noopener noreferrer" className="home-author-link">Letterboxd ↗</a>
-              <a href="https://instagram.com/cinemacomorafa" target="_blank" rel="noopener noreferrer" className="home-author-link">Instagram ↗</a>
+              <a href="https://www.instagram.com/rafabissigo" target="_blank" rel="noopener noreferrer" className="home-author-link">Instagram ↗</a>
               <a href="https://x.com/cinemacomorafa" target="_blank" rel="noopener noreferrer" className="home-author-link">X / Twitter ↗</a>
             </div>
           </div>
