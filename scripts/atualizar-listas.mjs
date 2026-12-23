@@ -229,14 +229,22 @@ async function fillHeroes(lists, titulos) {
     if (!first) continue;
     const isTmdb = (list.heroImage || "").includes("image.tmdb.org");
     // Capa com o pôster (filme ainda sem cena no TMDB): confere de novo a cada build.
-    if (isTmdb && list.heroCaption && !list.heroIsPoster && list.heroFilm === (first.link || first.title)) continue;
+    if ((isTmdb || list.heroLabel) && list.heroCaption && !list.heroIsPoster && list.heroFilm === (first.link || first.title)) continue;
     for (const item of items.slice(0, 5)) {
       try {
         const custom = titulos[item.lbName];
         const id = custom && typeof custom === "object" ? custom.tmdb : null;
         let url = "";
         let poster = false;
-        if (id) ({ url, poster } = await imageById(id));
+        let label = "Cena";
+        if (custom && typeof custom === "object" && custom.capa) {
+          // Capa escolhida à mão em titulos.json (ex.: foto de bastidores).
+          url = custom.capa;
+          label = custom.capaLegenda || "Foto";
+        } else if (id) {
+          ({ url, poster } = await imageById(id));
+          if (poster) label = "Pôster";
+        }
         else {
           url =
             (item.lbName && (await findBackdrop(item.lbName, item.year))) ||
@@ -247,9 +255,11 @@ async function fillHeroes(lists, titulos) {
           list.heroImage = url;
           list.heroFilm = first.link || first.title;
           list.heroCaption = item.year ? `${item.title} (${item.year})` : item.title;
+          if (custom?.capa && custom.capaCredito) list.heroCaption += ` · Foto: ${custom.capaCredito}`;
+          list.heroLabel = label;
           if (poster) list.heroIsPoster = true;
           else delete list.heroIsPoster;
-          console.log(`[listas] ${list.slug}: capa com ${poster ? "pôster" : "cena"} de "${item.title}".`);
+          console.log(`[listas] ${list.slug}: capa (${label}) de "${item.title}".`);
           break;
         }
         // Filme com id do TMDB mas sem imagem nenhuma: não troca por outro filme.

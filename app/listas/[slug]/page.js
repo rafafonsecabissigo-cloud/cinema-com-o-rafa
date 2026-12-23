@@ -51,7 +51,7 @@ export default function ListaPage({ params }) {
           {list.quote ? <p className="hero-quote">{list.quote}</p> : null}
         </div>
         {list.heroImage && list.heroCaption ? (
-          <p className="cine-hero-caption">{list.heroIsPoster ? "Pôster" : "Cena"}: {list.heroCaption}</p>
+          <p className="cine-hero-caption">{list.heroLabel || "Cena"}: {list.heroCaption}</p>
         ) : null}
       </div>
 
