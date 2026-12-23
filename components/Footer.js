@@ -82,7 +82,7 @@ export default function Footer() {
           <div className="footer-socials">
             <a href="mailto:cinemacomorafa@gmail.com" className="footer-social-link">E-mail</a>
             <a href="https://letterboxd.com/bissigorafael/" target="_blank" rel="noreferrer" className="footer-social-link">Letterboxd ↗</a>
-            <a href="https://instagram.com/cinemacomorafa" target="_blank" rel="noreferrer" className="footer-social-link">Instagram ↗</a>
+            <a href="https://www.instagram.com/rafabissigo" target="_blank" rel="noreferrer" className="footer-social-link">Instagram ↗</a>
             <a href="https://x.com/cinemacomorafa" target="_blank" rel="noreferrer" className="footer-social-link">X / Twitter ↗</a>
           </div>
         </div>
