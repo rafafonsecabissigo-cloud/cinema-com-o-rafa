@@ -78,5 +78,10 @@
   "Where Is the Friend's House?": "Onde Fica a Casa do Meu Amigo?",
   "Whiplash": "Whiplash: Em Busca da Perfeição",
   "Wild Horse Nine": "Cavalo Selvagem Nove",
-  "Zootopia": "Zootopia: Essa Cidade é o Bicho"
+  "Zootopia": "Zootopia: Essa Cidade é o Bicho",
+  "What Happens at Night": {
+    "titulo": "What Happens at Night",
+    "tmdb": 1117319,
+    "poster": "/images/what-happens-at-night-poster.jpg"
+  }
 }
