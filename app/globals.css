@@ -573,6 +573,17 @@ article h2 {
   line-height: 1.95;
 }
 
+.critica-section a {
+  color: var(--accent-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.critica-section a:hover {
+  color: #fff;
+}
+
 .critica-section h2 {
   font-family: var(--font-heading), serif;
   color: var(--accent-color);
