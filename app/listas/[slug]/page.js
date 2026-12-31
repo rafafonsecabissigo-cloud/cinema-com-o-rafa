@@ -17,6 +17,7 @@ export function generateMetadata({ params }) {
   return {
     title: list.title,
     description: list.description,
+    alternates: { canonical: `/listas/${list.slug}` },
     openGraph: {
       title: `${list.title} | Cinema com o Rafa`,
       description: list.description,

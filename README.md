@@ -1,7 +1,8 @@
 # Cinema com o Rafa
 
 Site de críticas e listas de cinema, feito em Next.js e publicado na Vercel
-(https://cinema-com-o-rafa.vercel.app). Cada alteração na branch `main` gera um
+em https://cinemacomorafa.com.br (endereço antigo: https://cinema-com-o-rafa.vercel.app).
+O domínio fica em `SITE_URL`, em `lib/site.js`. Cada alteração na branch `main` gera um
 novo deploy automaticamente.
 
 ## Atualizar as listas com o Letterboxd

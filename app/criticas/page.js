@@ -5,7 +5,8 @@ import { getReviewSummaries } from "../../lib/data";
 
 export const metadata = {
   title: "Críticas",
-  description: "Todas as críticas de Rafael Bissigo, com busca por título ou diretor e filtro por nota."
+  description: "Todas as críticas de Rafael Bissigo, com busca por título ou diretor e filtro por nota.",
+  alternates: { canonical: "/criticas" }
 };
 
 export default function CriticasPage() {

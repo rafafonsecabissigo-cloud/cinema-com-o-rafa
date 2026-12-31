@@ -25,6 +25,7 @@ export function generateMetadata({ params }) {
   return {
     title: `${review.title} (${review.year})`,
     description: review.summary,
+    alternates: { canonical: `/criticas/${review.slug}` },
     openGraph: {
       type: "article",
       title: `${review.title} (${review.year}) | Cinema com o Rafa`,

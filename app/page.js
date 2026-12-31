@@ -6,7 +6,8 @@ import Navbar from "../components/Navbar";
 import { getListSummaries, getReviews, normalizeImagePath, starsLabel } from "../lib/data";
 
 export const metadata = {
-  title: { absolute: "Cinema com o Rafa | Críticas de cinema" }
+  title: { absolute: "Cinema com o Rafa | Críticas de cinema" },
+  alternates: { canonical: "/" }
 };
 
 // Listas mostradas na página inicial; se alguma deixar de existir, entram as primeiras.
