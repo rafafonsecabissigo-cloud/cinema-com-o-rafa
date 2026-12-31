@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Footer from "../../../components/Footer";
 import MovieTable from "../../../components/MovieTable";
 import Navbar from "../../../components/Navbar";
+import ReleaseList from "../../../components/ReleaseList";
 import { getListBySlug, getLists, normalizeImagePath } from "../../../lib/data";
 
 export function generateStaticParams() {
@@ -49,7 +50,14 @@ export default function ListaPage({ params }) {
           </div>
           {list.heroImage && list.heroCaption ? (
             <p className="cine-hero__caption">
-              {list.heroLabel || "Cena"}: {list.heroCaption}
+              {list.heroLabel || "Cena"}:{" "}
+              {list.heroCreditUrl ? (
+                <a href={list.heroCreditUrl} target="_blank" rel="noopener noreferrer">
+                  {list.heroCaption}
+                </a>
+              ) : (
+                list.heroCaption
+              )}
             </p>
           ) : null}
         </header>
@@ -64,7 +72,12 @@ export default function ListaPage({ params }) {
             </p>
           </div>
           {list.description ? <p className="visually-hidden">{list.description}</p> : null}
-          <MovieTable items={list.items} groupByMonth={Boolean(list.groupByMonth)} />
+          {list.note ? <p className="list-note">{list.note}</p> : null}
+          {list.layout === "estreias" ? (
+            <ReleaseList items={list.items} />
+          ) : (
+            <MovieTable items={list.items} groupByMonth={Boolean(list.groupByMonth)} />
+          )}
         </div>
       </main>
 

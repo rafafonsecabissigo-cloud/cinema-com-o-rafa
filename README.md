@@ -77,6 +77,13 @@ build quando o 1º filme muda. Precisa da `TMDB_API_KEY`, como os pôsteres.
 `"notas": true` mostra a sua nota em cada filme, e `"diario": 2027` monta a
 lista a partir do diário daquele ano, agrupada por mês.
 
+### Lista de estreias aguardadas
+
+"Mais aguardados de 2027" não vem do Letterboxd: ela fica só em `data/lists.json`,
+com `"layout": "estreias"`. Cada filme tem foto, data de estreia no Brasil, direção,
+elenco e sinopse. Quando uma data for confirmada, preencha `releaseDate`
+(`"2027-10-14"`) e mude o filme de lugar na lista.
+
 ## Críticas
 
 Ficam em `data/reviews.json`. Cada crítica tem `slug`, `title`, `year`,
