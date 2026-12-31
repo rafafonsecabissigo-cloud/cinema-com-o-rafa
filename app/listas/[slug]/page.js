@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Footer from "../../../components/Footer";
+import Podium from "../../../components/Podium";
 import MovieTable from "../../../components/MovieTable";
 import Navbar from "../../../components/Navbar";
 import ReleaseList from "../../../components/ReleaseList";
@@ -76,7 +77,10 @@ export default function ListaPage({ params }) {
           {list.layout === "estreias" ? (
             <ReleaseList items={list.items} />
           ) : (
-            <MovieTable items={list.items} groupByMonth={Boolean(list.groupByMonth)} />
+            <>
+              {list.groupByMonth ? null : <Podium items={list.items.slice(0, 3)} />}
+              <MovieTable items={list.groupByMonth ? list.items : list.items.slice(3)} groupByMonth={Boolean(list.groupByMonth)} />
+            </>
           )}
         </div>
       </main>

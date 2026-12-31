@@ -26,50 +26,29 @@ export default function HomePage() {
       <Navbar />
 
       <main id="conteudo">
-        <section className="container home-hero">
-          <div>
-            <p className="kicker kicker--line">Crítica de cinema · João Pessoa</p>
-            <h1 className="home-title">
-              Cinema <em>com o Rafa</em>
-            </h1>
-            <p className="home-lead">
-              Críticas e listas de Rafael Bissigo, do cinema mudo de Buster Keaton aos lançamentos
-              do ano. Em português e inglês.
+        <section className="hero-scene">
+          <div className="hero-scene__media">
+            <Image src={normalizeImagePath(featured.heroImage || featured.posterImage)} alt="" fill priority sizes="100vw" />
+          </div>
+          <div className="container hero-scene__content">
+            <p className="kicker kicker--line">Crítica mais recente</p>
+            <h1 className="hero-scene__title">{featured.title}</h1>
+            <p className="hero-scene__meta">
+              <span className="stars" aria-label={starsLabel(featured.rating)}>{featured.rating}</span>
+              <span>
+                {featured.year} · {featured.director}
+              </span>
             </p>
+            <p className="home-lead">{featured.summary}</p>
             <div className="home-actions">
-              <Link href="/criticas" className="btn btn--primary">
-                Ler as críticas
+              <Link href={`/criticas/${featured.slug}`} className="btn btn--primary">
+                Ler a crítica
               </Link>
               <Link href="/listas" className="btn btn--ghost">
                 Ver as listas
               </Link>
             </div>
           </div>
-
-          {featured ? (
-            <Link href={`/criticas/${featured.slug}`} className="feature">
-              <div className="poster">
-                <Image
-                  src={normalizeImagePath(featured.posterImage)}
-                  alt=""
-                  fill
-                  priority
-                  sizes="(max-width: 900px) 100vw, 360px"
-                />
-              </div>
-              <span className="feature__shade" aria-hidden="true" />
-              <span className="feature__stars stars" aria-label={starsLabel(featured.rating)}>
-                {featured.rating}
-              </span>
-              <div className="feature__body">
-                <p className="feature__label">Crítica mais recente</p>
-                <p className="feature__title">{featured.title}</p>
-                <p className="feature__meta">
-                  {featured.year} · {featured.director}
-                </p>
-              </div>
-            </Link>
-          ) : null}
         </section>
 
         {recent.length > 0 ? (

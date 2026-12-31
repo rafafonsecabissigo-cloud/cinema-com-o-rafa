@@ -63,7 +63,7 @@ export default function ReviewPage({ params }) {
         </header>
 
         <article className="article">
-          <ReviewText textPT={review.textPT} textEN={review.textEN}>
+          <ReviewText still={heroImage} quote={review.quote} textPT={review.textPT} textEN={review.textEN}>
             <Link href="/criticas" className="back-link">
               <span aria-hidden="true">←</span> Todas as críticas
             </Link>
