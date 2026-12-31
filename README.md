@@ -56,7 +56,8 @@ português, ou para escolher outro pôster, edite `letterboxd/titulos.json`:
 }
 ```
 
-Use o nome exatamente como aparece no Letterboxd. Os filmes que já estavam no
+Use o nome exatamente como aparece no Letterboxd. Se dois filmes têm o
+mesmo nome, ponha o ano: `"Whiplash (2013)"`. Os filmes que já estavam no
 site mantêm o título e o pôster que já tinham.
 
 ### Nova lista

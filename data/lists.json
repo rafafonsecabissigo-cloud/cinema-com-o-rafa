@@ -1296,7 +1296,7 @@
         "rank": 10,
         "title": "Pacto Sinistro",
         "year": "1951",
-        "posterImage": "https://image.tmdb.org/t/p/w342/ihC083U7ef56Ui4x0P0dobojrZ1.jpg",
+        "posterImage": "https://image.tmdb.org/t/p/w342/k69OBIOY2EtK33A8cicI0nCtuB2.jpg",
         "link": "https://boxd.it/29tk",
         "watchedDate": "2026-01-15",
         "rating": 4.5
@@ -2292,5 +2292,103 @@
     "groupByMonth": true,
     "heroFilm": "https://boxd.it/pUfA",
     "heroCaption": "Duna: Parte Dois (2024)"
+  },
+  {
+    "slug": "alfred-hitchcock-ranked",
+    "title": "Alfred Hitchcock",
+    "cardTitle": "Alfred Hitchcock",
+    "category": "Rankings de Diretores",
+    "quote": "",
+    "description": "Filmes de Alfred Hitchcock rankeados, do meu favorito em diante.",
+    "heroImage": "https://image.tmdb.org/t/p/w1280/5bN06p5OwRUEqcfrtNs5egV16yb.jpg",
+    "heroFilm": "https://boxd.it/2a6Q",
+    "heroLabel": "Cena",
+    "heroCaption": "Janela Indiscreta (1954)",
+    "items": [
+      {
+        "rank": 1,
+        "title": "Janela Indiscreta",
+        "year": "1954",
+        "posterImage": "https://image.tmdb.org/t/p/w342/ckYI4gqqKlSWAVwtLfZSUfwoquW.jpg",
+        "link": "https://boxd.it/2a6Q"
+      },
+      {
+        "rank": 2,
+        "title": "Um Corpo Que Cai",
+        "year": "1958",
+        "posterImage": "https://image.tmdb.org/t/p/w342/lzyh1lsD4Qaid6bG5zk57Y3bEM.jpg",
+        "link": "https://boxd.it/2apI"
+      },
+      {
+        "rank": 3,
+        "title": "Festim Diabólico",
+        "year": "1948",
+        "posterImage": "https://image.tmdb.org/t/p/w342/qcWwUcjB6yoxYcjCtRYOMuFc6pH.jpg",
+        "link": "https://boxd.it/28yo"
+      },
+      {
+        "rank": 4,
+        "title": "Intriga Internacional",
+        "year": "1959",
+        "posterImage": "https://image.tmdb.org/t/p/w342/fYMQBR5SXqMoOYsOBxgZYEtXTr7.jpg",
+        "link": "https://boxd.it/2aRM"
+      },
+      {
+        "rank": 5,
+        "title": "Pacto Sinistro",
+        "year": "1951",
+        "posterImage": "https://image.tmdb.org/t/p/w342/k69OBIOY2EtK33A8cicI0nCtuB2.jpg",
+        "link": "https://boxd.it/29tk"
+      }
+    ]
+  },
+  {
+    "slug": "damien-chazelle-ranked",
+    "title": "Damien Chazelle",
+    "cardTitle": "Damien Chazelle",
+    "category": "Rankings de Diretores",
+    "quote": "",
+    "description": "Filmes de Damien Chazelle rankeados, do meu favorito em diante.",
+    "heroImage": "https://image.tmdb.org/t/p/w1280/fRGxZuo7jJUWQsVg9PREb98Aclp.jpg",
+    "heroFilm": "https://boxd.it/7bQA",
+    "heroLabel": "Cena",
+    "heroCaption": "Whiplash: Em Busca da Perfeição (2014)",
+    "items": [
+      {
+        "rank": 1,
+        "title": "Whiplash: Em Busca da Perfeição",
+        "year": "2014",
+        "posterImage": "https://image.tmdb.org/t/p/w342/2msJb27jMeuA101ox4MuTQK4mDa.jpg",
+        "link": "https://boxd.it/7bQA"
+      },
+      {
+        "rank": 2,
+        "title": "La La Land: Cantando Estações",
+        "year": "2016",
+        "posterImage": "https://image.tmdb.org/t/p/w342/AvMietG6xuobpSSdmVnKuTjv4bL.jpg",
+        "link": "https://boxd.it/a5fa"
+      },
+      {
+        "rank": 3,
+        "title": "Babilônia",
+        "year": "2022",
+        "posterImage": "https://image.tmdb.org/t/p/w342/wjOHjWCUE0YzDiEzKv8AfqHj3ir.jpg",
+        "link": "https://boxd.it/mM02"
+      },
+      {
+        "rank": 4,
+        "title": "O Primeiro Homem",
+        "year": "2018",
+        "posterImage": "https://image.tmdb.org/t/p/w342/bRQ0CKECt5B3aE8YqW9r6DvaxRY.jpg",
+        "link": "https://boxd.it/cPym"
+      },
+      {
+        "rank": 5,
+        "title": "Whiplash (curta-metragem)",
+        "year": "2013",
+        "posterImage": "https://image.tmdb.org/t/p/w342/dd0MyXqrgIi6s3CqFBMURXjUCEQ.jpg",
+        "link": "https://boxd.it/cJds"
+      }
+    ]
   }
 ]

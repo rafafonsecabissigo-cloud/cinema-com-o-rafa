@@ -95,7 +95,8 @@ function buildIndex(lists, reviews) {
 
 // ── Montagem dos filmes ────────────────────────────────────────────────────
 function makeItem({ name, year, link, extraLinks = [] }, ctx) {
-  const override = ctx.titulos[name];
+  // "Nome (ano)" separa filmes com o mesmo nome, como os dois Whiplash.
+  const override = ctx.titulos[`${name} (${year})`] ?? ctx.titulos[name];
   const custom = typeof override === "string" ? { titulo: override } : override || {};
   // Primeiro o que já está nesta mesma lista, depois o resto do site.
   const links = [link, ...extraLinks].filter(Boolean);
