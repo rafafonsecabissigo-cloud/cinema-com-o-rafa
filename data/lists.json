@@ -2274,10 +2274,19 @@
         "title": "A Felicidade Não Se Compra",
         "year": "1946",
         "posterImage": "/images/its-a-wonderful-life.jpg",
-        "link": "https://boxd.it/28xA",
-        "watchedDate": "2026-12-25",
+        "link": "https://boxd.it/i2moDn",
+        "watchedDate": "2026-12-24",
         "rating": 5,
         "rewatch": true
+      },
+      {
+        "rank": 119,
+        "title": "Ray Gunn",
+        "year": "2026",
+        "posterImage": "https://image.tmdb.org/t/p/w342/zSy4FqG1TLGxOewR8up3nuK7E5g.jpg",
+        "link": "https://boxd.it/i8v3Ln",
+        "watchedDate": "2026-12-28",
+        "rating": 3.5
       }
     ],
     "groupByMonth": true,
