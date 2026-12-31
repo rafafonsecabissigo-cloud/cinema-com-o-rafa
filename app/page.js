@@ -6,7 +6,8 @@ import Navbar from "../components/Navbar";
 import { getListSummaries, getReviews, normalizeImagePath, starsLabel } from "../lib/data";
 
 export const metadata = {
-  title: { absolute: "Cinema com o Rafa | Críticas de cinema" }
+  title: { absolute: "Cinema com o Rafa | Críticas de cinema" },
+  alternates: { canonical: "/" }
 };
 
 // Listas mostradas na página inicial; se alguma deixar de existir, entram as primeiras.
@@ -26,13 +27,14 @@ export default function HomePage() {
       <Navbar />
 
       <main id="conteudo">
+        <h1 className="visually-hidden">Cinema com o Rafa: críticas e listas de filmes</h1>
         <section className="hero-scene">
           <div className="hero-scene__media">
-            <Image src={normalizeImagePath(featured.heroImage || featured.posterImage)} alt="" fill priority sizes="100vw" />
+            <Image src={normalizeImagePath(featured.sceneImage || featured.heroImage || featured.posterImage)} alt="" fill priority sizes="100vw" />
           </div>
           <div className="container hero-scene__content">
             <p className="kicker kicker--line">Crítica mais recente</p>
-            <h1 className="hero-scene__title">{featured.title}</h1>
+            <h2 className="hero-scene__title">{featured.title}</h2>
             <p className="hero-scene__meta">
               <span className="stars" aria-label={starsLabel(featured.rating)}>{featured.rating}</span>
               <span>

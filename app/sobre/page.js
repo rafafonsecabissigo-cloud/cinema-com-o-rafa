@@ -5,7 +5,8 @@ import { AUTHOR_PHOTO, CONTACT_EMAIL, SOCIALS } from "../../lib/site";
 
 export const metadata = {
   title: "Sobre",
-  description: "Rafael Bissigo escreve críticas de cinema em João Pessoa (PB). Quem escreve o Cinema com o Rafa."
+  description: "Rafael Bissigo escreve críticas de cinema em João Pessoa (PB). Quem escreve o Cinema com o Rafa.",
+  alternates: { canonical: "/sobre" }
 };
 
 export default function SobrePage() {

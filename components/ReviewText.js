@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 // Texto da crítica com seletor de idioma: português primeiro, inglês opcional.
@@ -10,9 +11,12 @@ export default function ReviewText({ textPT, textEN, quote, still, children }) {
   const showEN = lang === "en" && hasEN;
 
   const text = showEN ? textEN : textPT;
+  // A foto e a frase entram depois do primeiro terço do texto.
   const parts = text.split("</p>");
-  const first = parts.slice(0, 2).join("</p>") + "</p>";
-  const rest = parts.slice(2).join("</p>");
+  const cut = Math.max(2, Math.floor((parts.length - 1) / 3));
+  const first = parts.slice(0, cut).join("</p>") + "</p>";
+  const rest = parts.slice(cut).join("</p>");
+  const minutes = Math.max(1, Math.round(text.replace(/<[^>]+>/g, " ").trim().split(/\s+/).length / 200));
 
   return (
     <>
@@ -30,12 +34,16 @@ export default function ReviewText({ textPT, textEN, quote, still, children }) {
         ) : null}
       </div>
 
-      <p className="read-time">{Math.max(1, Math.round(text.replace(/<[^>]+>/g, " ").split(/\s+/).length / 200))} min de leitura</p>
+      <p className="read-time">{showEN ? `${minutes} min read` : `${minutes} min de leitura`}</p>
       <div className="prose" lang={showEN ? "en" : "pt-BR"} dangerouslySetInnerHTML={{ __html: first }} />
-      {quote && !showEN ? (
+      {still || (quote && !showEN) ? (
         <figure className="pull">
-          <img src={still} alt="" />
-          <blockquote>{quote}</blockquote>
+          {still ? (
+            <div className="pull__media media">
+              <Image src={still} alt="" fill sizes="(max-width: 900px) 100vw, 920px" />
+            </div>
+          ) : null}
+          {quote && !showEN ? <blockquote>{quote}</blockquote> : null}
         </figure>
       ) : null}
       <div className="prose prose--rest" lang={showEN ? "en" : "pt-BR"} dangerouslySetInnerHTML={{ __html: rest }} />
