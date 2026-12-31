@@ -11,7 +11,7 @@ export const metadata = {
 };
 
 // Listas mostradas na página inicial; se alguma deixar de existir, entram as primeiras.
-const HOME_LISTS = ["2026-ranked", "films-that-changed-the-perception-of-life", "kleber-mendonca-filho-rankeado"];
+const HOME_LISTS = ["2026-ranked", "films-that-changed-the-perception-of-life", "watch-in-27"];
 
 export default function HomePage() {
   const reviews = getReviews();
