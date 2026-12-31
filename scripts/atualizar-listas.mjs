@@ -96,7 +96,8 @@ function buildIndex(lists, reviews) {
 
 // ── Montagem dos filmes ────────────────────────────────────────────────────
 function makeItem({ name, year, link, extraLinks = [] }, ctx) {
-  const override = ctx.titulos[name];
+  // "Nome (ano)" separa filmes com o mesmo nome, como os dois Whiplash.
+  const override = ctx.titulos[`${name} (${year})`] ?? ctx.titulos[name];
   const custom = typeof override === "string" ? { titulo: override } : override || {};
   // Primeiro o que já está nesta mesma lista, depois o resto do site.
   const links = [link, ...extraLinks].filter(Boolean);
@@ -269,6 +270,7 @@ async function useBrazilianPosters(lists, reviews, titulos) {
   const reviewPosters = new Map();
   for (const list of lists) {
     for (const item of list.items || []) {
+      if (!item.posterImage) continue; // Lista que usa fotos no lugar de pôsteres.
       add(item.title, item.year, item.lbName, { get: () => item.posterImage, set: (u) => { item.posterImage = u; } });
     }
   }
