@@ -1,6 +1,6 @@
 import "./globals.css";
 
-const SITE_URL = "https://cinema-com-o-rafa.vercel.app";
+const SITE_URL = "https://cinemacomorafa.com.br";
 const DESCRIPTION =
   "Críticas e listas de filmes por Rafael Bissigo, em João Pessoa (PB). Em português e inglês.";
 
