@@ -83,6 +83,36 @@
   "We Own the Night": "Os Donos da Noite",
   "Where Is the Friend's House?": "Onde Fica a Casa do Meu Amigo?",
   "Whiplash": "Whiplash: Em Busca da Perfeição",
+  "Babylon": {
+    "titulo": "Babilônia",
+    "tmdb": 615777,
+    "poster": "https://image.tmdb.org/t/p/w342/wjOHjWCUE0YzDiEzKv8AfqHj3ir.jpg"
+  },
+  "First Man": {
+    "titulo": "O Primeiro Homem",
+    "tmdb": 369972,
+    "poster": "https://image.tmdb.org/t/p/w342/bRQ0CKECt5B3aE8YqW9r6DvaxRY.jpg"
+  },
+  "Rear Window": {
+    "titulo": "Janela Indiscreta",
+    "tmdb": 567,
+    "poster": "https://image.tmdb.org/t/p/w342/ckYI4gqqKlSWAVwtLfZSUfwoquW.jpg"
+  },
+  "Strangers on a Train": {
+    "titulo": "Pacto Sinistro",
+    "tmdb": 845,
+    "poster": "https://image.tmdb.org/t/p/w342/k69OBIOY2EtK33A8cicI0nCtuB2.jpg"
+  },
+  "Vertigo": {
+    "titulo": "Um Corpo Que Cai",
+    "tmdb": 426,
+    "poster": "https://image.tmdb.org/t/p/w342/lzyh1lsD4Qaid6bG5zk57Y3bEM.jpg"
+  },
+  "Whiplash (2013)": {
+    "titulo": "Whiplash (curta-metragem)",
+    "tmdb": 367412,
+    "poster": "https://image.tmdb.org/t/p/w342/dd0MyXqrgIi6s3CqFBMURXjUCEQ.jpg"
+  },
   "Wild Horse Nine": "Cavalo Selvagem Nove",
   "Zootopia": "Zootopia: Essa Cidade é o Bicho",
   "What Happens at Night": {
