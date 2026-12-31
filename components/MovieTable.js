@@ -69,7 +69,16 @@ export default function MovieTable({ items, reviewLinks = {}, groupByMonth = fal
                   <FilmLink item={item} reviewLinks={reviewLinks}>
                     {item.title}
                   </FilmLink>
-                  {reviewLinks[`${item.title}|${item.year}`] ? <span className="movie-table__review">Crítica</span> : null}
+                  {reviewLinks[`${item.title}|${item.year}`] ? (
+                    <FilmLink
+                      item={item}
+                      reviewLinks={reviewLinks}
+                      className="movie-table__review"
+                      aria-label={`Ler a crítica de ${item.title}`}
+                    >
+                      Crítica
+                    </FilmLink>
+                  ) : null}
                   {item.rewatch ? (
                     <span className="movie-table__rewatch" title="Revisto" aria-label="revisto">
                       ↻
