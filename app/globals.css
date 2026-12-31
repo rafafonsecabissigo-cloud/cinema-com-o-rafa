@@ -1000,6 +1000,10 @@ select.field option {
 
 .list-card__media {
   aspect-ratio: 16 / 9;
+  /* A borda de baixo fica transparente: sem isso, a foto vaza numa linha fina
+     durante a animação do hover, quando a altura não cai num pixel inteiro. */
+  -webkit-mask-image: linear-gradient(to top, transparent 2px, #000 4px);
+  mask-image: linear-gradient(to top, transparent 2px, #000 4px);
 }
 
 .list-card__media img {
