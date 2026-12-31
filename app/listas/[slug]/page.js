@@ -2,10 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Footer from "../../../components/Footer";
+import Podium from "../../../components/Podium";
 import MovieTable from "../../../components/MovieTable";
 import Navbar from "../../../components/Navbar";
 import ReleaseList from "../../../components/ReleaseList";
-import { getListBySlug, getLists, normalizeImagePath } from "../../../lib/data";
+import { getListBySlug, getLists, getReviewLinks, normalizeImagePath } from "../../../lib/data";
 
 export function generateStaticParams() {
   return getLists().map((list) => ({ slug: list.slug }));
@@ -18,6 +19,7 @@ export function generateMetadata({ params }) {
   return {
     title: list.title,
     description: list.description,
+    alternates: { canonical: `/listas/${list.slug}` },
     openGraph: {
       title: `${list.title} | Cinema com o Rafa`,
       description: list.description,
@@ -31,6 +33,10 @@ export default function ListaPage({ params }) {
   if (!list) notFound();
 
   const count = list.items.length;
+  const reviewLinks = getReviewLinks(list.items);
+  // Só os rankings ganham o top 3 em destaque.
+  const isRanking = list.category === "Rankings de Diretores" || list.slug === "2026-ranked";
+  const top = isRanking ? list.items.slice(0, 3) : [];
 
   return (
     <>
@@ -68,7 +74,7 @@ export default function ListaPage({ params }) {
               <span aria-hidden="true">←</span> Todas as listas
             </Link>
             <p>
-              {count} {count === 1 ? "filme" : "filmes"} · títulos abrem no Letterboxd
+              {count} {count === 1 ? "filme" : "filmes"} · títulos abrem {Object.keys(reviewLinks).length ? "a minha crítica ou o Letterboxd" : "no Letterboxd"}
             </p>
           </div>
           {list.description ? <p className="visually-hidden">{list.description}</p> : null}
@@ -76,7 +82,13 @@ export default function ListaPage({ params }) {
           {list.layout === "estreias" ? (
             <ReleaseList items={list.items} />
           ) : (
-            <MovieTable items={list.items} groupByMonth={Boolean(list.groupByMonth)} />
+            <>
+              {top.length ? <Podium items={top} reviewLinks={reviewLinks} /> : null}
+              <MovieTable
+                items={list.items.slice(top.length)}
+                reviewLinks={reviewLinks}
+                groupByMonth={Boolean(list.groupByMonth)} />
+            </>
           )}
         </div>
       </main>

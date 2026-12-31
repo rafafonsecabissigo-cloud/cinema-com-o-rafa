@@ -5,7 +5,8 @@ import { getListSummaries } from "../../lib/data";
 
 export const metadata = {
   title: "Listas",
-  description: "Rankings de diretores, o diário de 2026, os filmes que quero ver em 2027 e os que mudaram minha vida."
+  description: "Rankings de diretores, o diário de 2026, os filmes que quero ver em 2027 e os que mudaram minha vida.",
+  alternates: { canonical: "/listas" }
 };
 
 export default function ListasPage() {
