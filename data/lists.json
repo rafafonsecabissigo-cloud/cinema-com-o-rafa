@@ -2261,6 +2261,16 @@
         "link": "https://boxd.it/pUfA",
         "watchedDate": "2026-12-17",
         "rating": 5
+      },
+      {
+        "rank": 118,
+        "title": "A Felicidade Não Se Compra",
+        "year": "1946",
+        "posterImage": "/images/its-a-wonderful-life.jpg",
+        "link": "https://boxd.it/28xA",
+        "watchedDate": "2026-12-25",
+        "rating": 5,
+        "rewatch": true
       }
     ],
     "groupByMonth": true,
