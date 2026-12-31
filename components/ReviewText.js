@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { splitReview } from "../lib/format";
 
 // Texto da crítica com seletor de idioma: português primeiro, inglês opcional.
 // `children` é o que fica à esquerda da barra (o link de voltar).
@@ -11,11 +12,7 @@ export default function ReviewText({ textPT, textEN, quote, still, children }) {
   const showEN = lang === "en" && hasEN;
 
   const text = showEN ? textEN : textPT;
-  // A foto e a frase entram depois do primeiro terço do texto.
-  const parts = text.split("</p>");
-  const cut = Math.max(2, Math.floor((parts.length - 1) / 3));
-  const first = parts.slice(0, cut).join("</p>") + "</p>";
-  const rest = parts.slice(cut).join("</p>");
+  const { first, rest, dropCap } = splitReview(text, quote);
   const minutes = Math.max(1, Math.round(text.replace(/<[^>]+>/g, " ").trim().split(/\s+/).length / 200));
 
   return (
@@ -35,7 +32,7 @@ export default function ReviewText({ textPT, textEN, quote, still, children }) {
       </div>
 
       <p className="read-time">{showEN ? `${minutes} min read` : `${minutes} min de leitura`}</p>
-      <div className="prose" lang={showEN ? "en" : "pt-BR"} dangerouslySetInnerHTML={{ __html: first }} />
+      <div className={`prose${dropCap ? " prose--cap" : ""}`} lang={showEN ? "en" : "pt-BR"} dangerouslySetInnerHTML={{ __html: first }} />
       {still || (quote && !showEN) ? (
         <figure className="pull">
           {still ? (
