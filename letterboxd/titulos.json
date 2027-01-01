@@ -34,7 +34,10 @@
   "Monsieur Hulot's Holiday": "As Férias do Sr. Hulot",
   "Monsieur Vincent": "São Vicente de Paulo - O Capelão das Galeras",
   "North by Northwest": "Intriga Internacional",
-  "Obsession": "Obsessão",
+  "Obsession": {
+    "titulo": "Obsessão",
+    "tmdb": 1339713
+  },
   "One Week": "Uma Semana",
   "Oslo, August 31st": "Oslo, 31 de Agosto",
   "Perfect Days": "Dias Perfeitos",

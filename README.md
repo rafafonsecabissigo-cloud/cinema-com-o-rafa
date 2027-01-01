@@ -44,6 +44,13 @@ cada filme novo, pelo nome e ano do Letterboxd. Para ativar, uma vez só:
 Sem a chave, os filmes novos aparecem com a inicial no lugar do pôster, e o
 resto funciona normalmente. Os pôsteres que já estão no site continuam lá.
 
+### Pôsteres em português
+
+Filme novo já recebe o pôster brasileiro quando o TMDB tem um. Para trocar também os
+que já estão no site, rode `npm run posteres-pt` com `TMDB_TOKEN` ou `TMDB_API_KEY`
+definido e envie o resultado. Filme sem versão brasileira mantém o pôster atual, e
+os escolhidos à mão em `titulos.json` não mudam.
+
 ### Título em português (e pôster manual)
 
 Filmes novos aparecem com o título do Letterboxd. Para trocar pelo título em

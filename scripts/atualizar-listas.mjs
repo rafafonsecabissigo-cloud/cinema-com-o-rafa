@@ -2,6 +2,7 @@
 //
 // Roda sozinho antes de cada build (npm run build / deploy na Vercel) e também à mão:
 //   npm run listas
+//   npm run posteres-pt   (também troca os pôsteres do site pelos brasileiros do TMDB)
 //
 // O que ele preserva: título, categoria, citação, descrição e capa de cada lista, e o
 // título em português e o pôster de cada filme que já estava no site.
@@ -87,7 +88,7 @@ function buildIndex(lists, reviews) {
   for (const r of reviews) {
     const k = key(r.title, r.year);
     if (r.posterImage && !byTitleYear.has(k)) {
-      byTitleYear.set(k, { title: r.title, posterImage: "/" + r.posterImage.replace(/^\//, "") });
+      byTitleYear.set(k, { title: r.title, posterImage: /^https?:/.test(r.posterImage) ? r.posterImage : "/" + r.posterImage.replace(/^\//, "") });
     }
   }
   return { byLink, byTitleYear };
@@ -139,6 +140,21 @@ async function tmdbGet(endpoint, params) {
   return res.json();
 }
 
+// Pôster em português do Brasil, se o TMDB tiver. O de Portugal fica de fora, porque lá o
+// título costuma ser outro. Pôster em português sem país marcado serve como segunda opção.
+function brazilianPoster(posters) {
+  const pt = (posters || []).filter((p) => p.iso_639_1 === "pt");
+  const best = pt.find((p) => p.iso_3166_1 === "BR") || pt.find((p) => !p.iso_3166_1);
+  return best ? best.file_path : "";
+}
+
+const imagesCache = new Map();
+async function allPosters(type, id) {
+  const k = `${type}/${id}`;
+  if (!imagesCache.has(k)) imagesCache.set(k, (await tmdbGet(`${k}/images`, {})).posters || []);
+  return imagesCache.get(k);
+}
+
 const releaseYear = (r) => Number((r.release_date || r.first_air_date || "").slice(0, 4)) || 0;
 
 // Escolhe o resultado certo. Com ano: primeiro o ano exato (filme, depois série), depois
@@ -159,7 +175,15 @@ async function findPoster(name, year) {
   const shows = (await tmdbGet("search/tv", { query: name, include_adult: "false" })).results;
   const hit =
     pick(movies, year, 0) || pick(shows, year, 0) || pick(movies, year, 1) || pick(shows, year, 1);
-  const poster = hit ? `https://image.tmdb.org/t/p/w342${hit.poster_path}` : "";
+  let file = hit?.poster_path || "";
+  if (hit) {
+    try {
+      file = brazilianPoster(await allPosters(movies.includes(hit) ? "movie" : "tv", hit.id)) || file;
+    } catch {
+      // Sem a lista de pôsteres, fica o principal.
+    }
+  }
+  const poster = file ? `https://image.tmdb.org/t/p/w342${file}` : "";
   posterCache.set(k, poster);
   return poster;
 }
@@ -186,6 +210,122 @@ async function fillPosters(items, label) {
     console.log(`[listas] ${label}: ${found} pôster(es) encontrados no TMDB` +
       (failed ? `, ${failed} busca(s) com erro` : "") + ".");
   }
+}
+
+// ── Troca pelos pôsteres brasileiros (npm run posteres-pt) ─────────────────
+// Procura o filme de cada pôster do site e, se o TMDB tiver um pôster brasileiro, usa ele.
+// O filme é confirmado pelo pôster atual: ele precisa estar entre os pôsteres do resultado.
+// Quando isso não dá (pôster de outro site), só vale um resultado com o mesmo ano e o mesmo
+// título. Pôster escolhido à mão em titulos.json não muda.
+const tmdbFile = (url) => (String(url).match(/image\.tmdb\.org\/t\/p\/[^/]+(\/[^/?]+)$/) || [])[1] || "";
+const sameTitle = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
+
+async function findBrazilianPoster({ names, year, current, tmdb }) {
+  if (tmdb) return { file: brazilianPoster(await allPosters("movie", tmdb)), found: true };
+  const y = Number(year);
+  const file = tmdbFile(current);
+  const seen = new Set();
+  let exact = null;
+  for (const name of names) {
+    for (const type of ["movie", "tv"]) {
+      const params = { query: name, include_adult: "false", language: "pt-BR" };
+      const results = (await tmdbGet(`search/${type}`, params)).results || [];
+      const near = results.filter((r) => !y || !releaseYear(r) || Math.abs(releaseYear(r) - y) <= 1);
+      for (const r of near.slice(0, 6)) {
+        const id = `${type}/${r.id}`;
+        if (seen.has(id)) continue;
+        seen.add(id);
+        if (file) {
+          const posters = await allPosters(type, r.id);
+          if (posters.some((p) => p.file_path === file)) return { file: brazilianPoster(posters), found: true };
+        }
+        const titles = [r.title, r.name, r.original_title, r.original_name];
+        const match = names.some((n) => titles.some((t) => sameTitle(t, n)));
+        if (!exact && match && y && releaseYear(r) === y) exact = { type, id: r.id };
+      }
+    }
+  }
+  if (!exact) return { file: "", found: false };
+  return { file: brazilianPoster(await allPosters(exact.type, exact.id)), found: true };
+}
+
+async function useBrazilianPosters(lists, reviews, titulos) {
+  if (!TMDB_TOKEN && !TMDB_API_KEY) {
+    console.warn("[pôsteres] sem TMDB_TOKEN ou TMDB_API_KEY; nada mudou.");
+    return { changed: false, reviewPosters: new Map() };
+  }
+  const originals = new Map();
+  for (const [name, v] of Object.entries(titulos)) {
+    originals.set(typeof v === "string" ? v : v.titulo || name, { name, custom: typeof v === "object" ? v : {} });
+  }
+  // Um pedido por filme, mesmo que ele apareça em várias listas.
+  const films = new Map();
+  const add = (title, year, lbName, target) => {
+    const k = key(title, year);
+    if (!films.has(k)) films.set(k, { title, year, names: new Set(), targets: [] });
+    const film = films.get(k);
+    for (const n of [lbName, originals.get(title)?.name, title]) if (n) film.names.add(n);
+    film.targets.push(target);
+  };
+  const reviewPosters = new Map();
+  for (const list of lists) {
+    for (const item of list.items || []) {
+      if (!item.posterImage) continue; // Lista que usa fotos no lugar de pôsteres.
+      add(item.title, item.year, item.lbName, { get: () => item.posterImage, set: (u) => { item.posterImage = u; } });
+    }
+  }
+  for (const r of reviews) {
+    add(r.title, r.year, "", { get: () => r.posterImage, set: (u) => reviewPosters.set(r.slug, u.replace("/w342/", "/w780/")) });
+  }
+
+  const report = { trocados: [], jaEram: [], semVersao: [], naoAchados: [], fixos: [], erros: [] };
+  const queue = [...films.values()];
+  async function worker() {
+    while (queue.length) {
+      const film = queue.shift();
+      const label = `${film.title} (${film.year || "sem ano"})`;
+      const custom = originals.get(film.title)?.custom || {};
+      if (custom.poster) { report.fixos.push(label); continue; }
+      const current = film.targets.map((t) => t.get()).find(tmdbFile) || film.targets[0].get();
+      try {
+        const { file, found } = await findBrazilianPoster({
+          names: [...film.names], year: film.year, current, tmdb: custom.tmdb
+        });
+        if (!found) report.naoAchados.push(label);
+        else if (!file) report.semVersao.push(label);
+        else {
+          const url = `https://image.tmdb.org/t/p/w342${file}`;
+          const old = film.targets.filter((t) => tmdbFile(t.get()) !== file);
+          old.forEach((t) => t.set(url));
+          (old.length ? report.trocados : report.jaEram).push(label);
+        }
+      } catch (err) {
+        report.erros.push(`${label}: ${err.message}`);
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: 4 }, worker));
+  const names = {
+    trocados: "trocados pelo brasileiro", jaEram: "já eram brasileiros", semVersao: "sem versão brasileira no TMDB",
+    naoAchados: "não encontrados com certeza", fixos: "escolhidos à mão, mantidos", erros: "com erro"
+  };
+  for (const [k, items] of Object.entries(report)) {
+    console.log(`[pôsteres] ${names[k]}: ${items.length}${items.length ? `\n  ${items.sort().join("\n  ")}` : ""}`);
+  }
+  return { changed: report.trocados.length > 0, reviewPosters };
+}
+
+// Troca só o campo posterImage de cada crítica, sem mexer no resto do arquivo.
+function writeReviewPosters(posters) {
+  if (!posters.size) return;
+  let raw = fs.readFileSync(REVIEWS_JSON, "utf8");
+  for (const [slug, url] of posters) {
+    const start = raw.search(new RegExp(`"slug":\\s*${JSON.stringify(slug)}`));
+    const field = /("posterImage":\s*)"[^"]*"/;
+    if (start === -1) continue;
+    raw = raw.slice(0, start) + raw.slice(start).replace(field, (_, f) => f + JSON.stringify(url));
+  }
+  fs.writeFileSync(REVIEWS_JSON, raw, "utf8");
 }
 
 // ── Capa das listas ────────────────────────────────────────────────────────
@@ -381,6 +521,12 @@ async function main() {
     } catch (err) {
       console.warn(`[listas] ${cfg.slug}: erro (${err.message}), lista mantida.`);
     }
+  }
+
+  if (process.argv.includes("--posteres-pt")) {
+    const pt = await useBrazilianPosters(lists, reviews, ctx.titulos);
+    if (pt.changed) changed = true;
+    writeReviewPosters(pt.reviewPosters);
   }
 
   if (await fillHeroes(lists, ctx.titulos)) changed = true;
