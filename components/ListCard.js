@@ -19,7 +19,7 @@ export default function ListCard({ list }) {
         ) : null}
       </div>
       <div className="list-card__body">
-        {list.count ? <span className="list-card__count">{list.count} filmes</span> : null}
+        {list.count ? <span className="list-card__count">{list.count} {list.count === 1 ? "filme" : "filmes"}</span> : null}
         <h3 className="list-card__title">{title}</h3>
         {list.description ? <p className="list-card__desc">{list.description}</p> : null}
         <span className="link-arrow" aria-hidden="true">

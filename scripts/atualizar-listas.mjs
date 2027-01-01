@@ -333,29 +333,32 @@ async function main() {
 
   let changed = false;
   for (const cfg of config.listas || []) {
-    const file = path.join(LB, cfg.arquivo);
+    const file = cfg.arquivo ? path.join(LB, cfg.arquivo) : "";
     try {
-      if (!fs.existsSync(file)) {
+      let meta = { Name: cfg.titulo || "", Description: cfg.descricao || "" };
+      let entries = [];
+      if (file && fs.existsSync(file)) {
+        ({ meta, items: entries } = readLetterboxdList(file));
+      } else if (!cfg.diario) {
+        // Lista comum precisa do arquivo; a do diário sai só do diary.csv.
         console.warn(`[listas] ${cfg.slug}: arquivo ${cfg.arquivo} não encontrado, lista mantida.`);
         continue;
       }
-      const { meta, items: entries } = readLetterboxdList(file);
 
       let list = lists.find((l) => l.slug === cfg.slug);
       if (!list) {
         // Lista nova: cria com os dados do Letterboxd; dá para editar depois em data/lists.json.
         list = {
           slug: cfg.slug,
-          title: meta.Name || cfg.slug,
-          cardTitle: meta.Name || cfg.slug,
+          title: cfg.titulo || meta.Name || cfg.slug,
+          cardTitle: cfg.titulo || meta.Name || cfg.slug,
           category: cfg.categoria || "Outras Listas",
           quote: meta.Description ? `"${meta.Description.replace(/\s*\n\s*/g, " / ")}"` : "",
-          description: meta.Description || "",
+          description: cfg.descricao || meta.Description || "",
           heroImage: "",
           items: []
         };
-        lists.push(list);
-        console.log(`[listas] ${cfg.slug}: lista nova criada.`);
+        console.log(`[listas] ${cfg.slug}: lista nova.`);
       }
 
       // Mesmo filme mais de uma vez (revisão): fica com a entrada que já tem pôster.
@@ -373,6 +376,7 @@ async function main() {
       }
 
       await fillPosters(items, cfg.slug);
+      if (!lists.includes(list)) lists.push(list);
       list.items = items;
       if (cfg.diario) list.groupByMonth = true;
       changed = true;

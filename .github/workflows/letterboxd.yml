@@ -1,0 +1,56 @@
+# Atualiza o site com o diário do Letterboxd, sem precisar exportar nada.
+#
+# Duas vezes por dia lê o feed público do perfil, acrescenta os filmes novos em
+# letterboxd/diary.csv, atualiza data/lists.json e salva na branch main. A Vercel
+# publica o site sozinha depois disso.
+#
+# Para rodar na hora: aba Actions → "Atualizar com o Letterboxd" → Run workflow.
+# Pôsteres e títulos em português vêm do TMDB se o segredo TMDB_API_KEY existir
+# (Settings → Secrets and variables → Actions). Sem ele, usa o pôster do Letterboxd.
+name: Atualizar com o Letterboxd
+
+on:
+  schedule:
+    - cron: "17 6,18 * * *" # 03h17 e 15h17 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: letterboxd
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Ler o diário do Letterboxd
+        run: node scripts/letterboxd-feed.mjs
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+
+      - name: Atualizar as listas
+        run: node scripts/atualizar-listas.mjs
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+
+      - name: Salvar se mudou
+        run: |
+          if git diff --quiet; then
+            echo "Nada novo no Letterboxd."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add letterboxd/diary.csv letterboxd/titulos.json data/lists.json
+          git commit -m "Diário do Letterboxd atualizado"
+          git push

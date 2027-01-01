@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Footer from "../../../components/Footer";
 import Navbar from "../../../components/Navbar";
 import ReviewText from "../../../components/ReviewText";
+import { SITE_URL } from "../../../lib/site";
 import {
   formatDate,
   getAdjacentReviews,
@@ -50,16 +51,16 @@ export default function ReviewPage({ params }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Review",
-    url: `https://cinemacomorafa.com.br/criticas/${review.slug}`,
+    url: `${SITE_URL}/criticas/${review.slug}`,
     inLanguage: "pt-BR",
-    author: { "@type": "Person", name: "Rafael Bissigo", url: "https://cinemacomorafa.com.br/sobre" },
+    author: { "@type": "Person", name: "Rafael Bissigo", url: `${SITE_URL}/sobre` },
     reviewBody: review.summary,
     reviewRating: { "@type": "Rating", ratingValue: starsToNumber(review.rating), bestRating: 5, worstRating: 0.5 },
     itemReviewed: {
       "@type": "Movie",
       name: review.title,
       dateCreated: String(review.year),
-      image: new URL(normalizeImagePath(review.posterImage), "https://cinemacomorafa.com.br").href,
+      image: new URL(normalizeImagePath(review.posterImage), SITE_URL).href,
       director: { "@type": "Person", name: review.director }
     }
   };

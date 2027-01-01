@@ -1,5 +1,13 @@
 {
+  "usuario": "bissigorafael",
   "listas": [
+    {
+      "slug": "the-movies-ive-watched-in-2027",
+      "diario": 2027,
+      "categoria": "Temporada 2027",
+      "titulo": "Filmes Assistidos em 2027",
+      "descricao": "O diário do ano: tudo o que assisti em 2027, mês a mês, com as minhas notas. Atualiza sozinho com o meu Letterboxd."
+    },
     {
       "slug": "the-movies-ive-watched-in-2026",
       "arquivo": "lists/the-films-ive-watched-in-2026.csv",
