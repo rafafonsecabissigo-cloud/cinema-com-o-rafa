@@ -87,5 +87,9 @@
     "titulo": "What Happens at Night",
     "tmdb": 1117319,
     "poster": "/images/what-happens-at-night-poster.jpg"
+  },
+  "Ray Gunn": {
+    "poster": "https://image.tmdb.org/t/p/w342/rpP29aOKpHy1FhX8OZQdUICEs2j.jpg",
+    "tmdb": 940009
   }
 }
