@@ -4,13 +4,15 @@ import { notFound } from "next/navigation";
 import Footer from "../../../components/Footer";
 import Navbar from "../../../components/Navbar";
 import ReviewText from "../../../components/ReviewText";
+import { SITE_URL } from "../../../lib/site";
 import {
   formatDate,
   getAdjacentReviews,
   getReviewBySlug,
   getReviews,
   normalizeImagePath,
-  starsLabel
+  starsLabel,
+  starsToNumber
 } from "../../../lib/data";
 
 export function generateStaticParams() {
@@ -41,9 +43,34 @@ export default function ReviewPage({ params }) {
 
   const { newer, older } = getAdjacentReviews(review.slug);
   const heroImage = normalizeImagePath(review.heroImage || review.posterImage);
+  // Foto no meio do texto: uma cena do filme. Se só houver o pôster, fica só a frase.
+  const scene = normalizeImagePath(review.sceneImage || review.heroImage);
+  const still = scene === normalizeImagePath(review.posterImage) ? "" : scene;
+
+  // Dados para o Google mostrar a crítica com nota e autor.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Review",
+    url: `${SITE_URL}/criticas/${review.slug}`,
+    inLanguage: "pt-BR",
+    author: { "@type": "Person", name: "Rafael Bissigo", url: `${SITE_URL}/sobre` },
+    reviewBody: review.summary,
+    reviewRating: { "@type": "Rating", ratingValue: starsToNumber(review.rating), bestRating: 5, worstRating: 0.5 },
+    itemReviewed: {
+      "@type": "Movie",
+      name: review.title,
+      dateCreated: String(review.year),
+      image: new URL(normalizeImagePath(review.posterImage), SITE_URL).href,
+      director: { "@type": "Person", name: review.director }
+    }
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <Navbar />
 
       <main id="conteudo">
@@ -64,7 +91,7 @@ export default function ReviewPage({ params }) {
         </header>
 
         <article className="article">
-          <ReviewText textPT={review.textPT} textEN={review.textEN}>
+          <ReviewText still={still} quote={review.quote} textPT={review.textPT} textEN={review.textEN}>
             <Link href="/criticas" className="back-link">
               <span aria-hidden="true">←</span> Todas as críticas
             </Link>

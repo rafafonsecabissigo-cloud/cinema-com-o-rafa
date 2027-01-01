@@ -16,7 +16,8 @@ export const metadata = {
     locale: "pt_BR",
     siteName: "Cinema com o Rafa",
     title: "Cinema com o Rafa",
-    description: DESCRIPTION
+    description: DESCRIPTION,
+    images: [{ url: "/images/compartilhar.jpg", width: 1200, height: 630, alt: "Cinema com o Rafa" }]
   },
   twitter: {
     card: "summary_large_image",

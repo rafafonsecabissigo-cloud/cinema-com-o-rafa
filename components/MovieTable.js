@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import FilmLink from "./FilmLink";
 import { formatMonth, normalizeImagePath, ratingToStars } from "../lib/format";
 
 function Poster({ item }) {
@@ -23,7 +24,7 @@ function Poster({ item }) {
 
 const dayMonth = (iso) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}` : "");
 
-export default function MovieTable({ items, groupByMonth = false }) {
+export default function MovieTable({ items, reviewLinks = {}, groupByMonth = false }) {
   const showDate = items.some((item) => item.watchedDate);
   const showRating = items.some((item) => item.rating);
   const columns = 4 + (showDate ? 1 : 0) + (showRating ? 1 : 0);
@@ -65,9 +66,19 @@ export default function MovieTable({ items, groupByMonth = false }) {
                 </td>
                 <td className="movie-table__rank">{item.rank}</td>
                 <td className="movie-table__title">
-                  <a href={item.link} target="_blank" rel="noopener noreferrer">
+                  <FilmLink item={item} reviewLinks={reviewLinks}>
                     {item.title}
-                  </a>
+                  </FilmLink>
+                  {reviewLinks[`${item.title}|${item.year}`] ? (
+                    <FilmLink
+                      item={item}
+                      reviewLinks={reviewLinks}
+                      className="movie-table__review"
+                      aria-label={`Ler a crítica de ${item.title}`}
+                    >
+                      Crítica
+                    </FilmLink>
+                  ) : null}
                   {item.rewatch ? (
                     <span className="movie-table__rewatch" title="Revisto" aria-label="revisto">
                       ↻

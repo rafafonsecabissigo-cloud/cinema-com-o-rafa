@@ -32,6 +32,16 @@
       "arquivo": "lists/2026-ranked-best-to-worst.csv",
       "categoria": "Temporada 2026",
       "notas": true
+    },
+    {
+      "slug": "alfred-hitchcock-ranked",
+      "arquivo": "lists/alfred-hitchcock-ranked.csv",
+      "categoria": "Rankings de Diretores"
+    },
+    {
+      "slug": "damien-chazelle-ranked",
+      "arquivo": "lists/damien-chazelle-ranked.csv",
+      "categoria": "Rankings de Diretores"
     }
   ]
 }
